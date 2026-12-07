@@ -27,7 +27,7 @@ export async function syncHiboutikAction(
       : "";
     return {
       ok: true,
-      message: `${r.created} nouveaux produits créés (en brouillon), ${r.matched} produits liés, ${r.recategorized} produits re-classés dans les bonnes catégories, ${r.updated} stocks mis à jour, ${r.renamed} noms recopiés de la caisse, ${r.imagesImported} produits avec photos importées${r.imagesRemaining > 0 ? ` (${r.imagesRemaining} restants : relance la synchro)` : ""}${missing}.${unmapped}`,
+      message: `${r.created} nouveaux produits créés (en brouillon), ${r.matched} produits liés, ${r.recategorized} produits re-classés dans les bonnes catégories, ${r.updated} stocks mis à jour, ${r.renamed} noms recopiés de la caisse, ${r.archived} produits archivés dans la caisse masqués, ${r.imagesImported} produits avec photos importées${r.imagesRemaining > 0 ? ` (${r.imagesRemaining} restants : relance la synchro)` : ""}${missing}.${unmapped}`,
     };
   } catch (error) {
     console.error(error);

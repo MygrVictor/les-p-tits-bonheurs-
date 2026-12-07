@@ -110,6 +110,7 @@ export type HiboutikSyncReport = {
   matched: number;
   updated: number;
   renamed: number;
+  archived: number;
   unmatchedSiteSkus: string[];
   imagesImported: number;
   imagesRemaining: number;
@@ -827,6 +828,13 @@ export async function syncStockFromHiboutik(
     byKey.set(`HB-${p.product_id}`, p);
   }
 
+  // Produits archivés dans la caisse : masqués sur le site (même état que Hiboutik).
+  const archivedKeys = new Set<string>();
+  for (const p of products) {
+    if (p.product_arch !== 1) continue;
+    for (const key of hiboutikKeys(p)) archivedKeys.add(key);
+  }
+
   const created = await createMissingProducts(products, stockById);
   const { moved: recategorized, unmapped: unmappedCategories } =
     await reclassifyProducts(byKey);
@@ -837,10 +845,11 @@ export async function syncStockFromHiboutik(
 
   const siteProducts = await prisma.product.findMany({
     where: { sku: { not: null } },
-    select: { id: true, sku: true, stock: true, name: true },
+    select: { id: true, sku: true, stock: true, name: true, status: true },
   });
 
   let matched = 0;
+  const toArchive: string[] = [];
   const unmatchedSiteSkus: string[] = [];
   const stockUpdates: { id: string; stock: number }[] = [];
   const nameUpdates: { id: string; name: string }[] = [];
@@ -848,7 +857,11 @@ export async function syncStockFromHiboutik(
   for (const sp of siteProducts) {
     const hp = byKey.get(norm(sp.sku));
     if (!hp) {
-      unmatchedSiteSkus.push(sp.sku!);
+      if (archivedKeys.has(norm(sp.sku))) {
+        if (sp.status !== "ARCHIVED") toArchive.push(sp.id);
+      } else {
+        unmatchedSiteSkus.push(sp.sku!);
+      }
       continue;
     }
     matched++;
@@ -863,6 +876,12 @@ export async function syncStockFromHiboutik(
 
   const updated = await applyStockUpdates(stockUpdates);
   const renamed = await applyNameUpdates(nameUpdates);
+  if (toArchive.length > 0) {
+    await prisma.product.updateMany({
+      where: { id: { in: toArchive } },
+      data: { status: "ARCHIVED" },
+    });
+  }
 
   const images = options.withImages
     ? await backfillImages(byKey)
@@ -874,6 +893,7 @@ export async function syncStockFromHiboutik(
     matched,
     updated,
     renamed,
+    archived: toArchive.length,
     unmatchedSiteSkus,
     imagesImported: images.imported,
     imagesRemaining: images.remaining,

@@ -24,11 +24,17 @@ type Highlight = {
   /** Nom de la catégorie/du type précis mis en avant (titre de la tuile). */
   title: string;
   href: string;
-  /** Slug de la catégorie racine (+ ses sous-catégories) où chercher une photo. */
+  /** Slug de la catégorie dont (avec toutes ses sous-catégories) viennent les photos. */
   categorySlug: string;
-  /** Mot-clé (insensible à la casse) recherché dans le nom du produit. */
-  nameKeyword?: string;
-  /** Photos de secours utilisées tant que la catégorie n'a pas assez de produits. */
+  /**
+   * Si renseigné, seules les sous-catégories dont le slug finit par ce texte
+   * sont utilisées (ex. "-bracelets" : les bracelets de Doré, de Plaqué Or…).
+   */
+  slugSuffix?: string;
+  /**
+   * Photos de secours, UNIQUEMENT si elles montrent bien cette catégorie.
+   * Vide = pas de photo plutôt qu'une photo sans rapport.
+   */
   fallbackImages: string[];
 };
 
@@ -37,50 +43,42 @@ const HIGHLIGHTS: Highlight[] = [
     key: "bijouterie",
     family: "Bijouterie",
     title: "Bracelets",
-    href: "/categorie/bijouterie?type=bracelet",
+    href: "/categorie/bijouterie-acier-inoxydable-dore-bracelets",
     categorySlug: "bijouterie",
-    nameKeyword: "bracelet",
-    fallbackImages: ["/zag-bijoux.jpg", "/zag-bijoux2.jpg", "/zag-bijoux3.jpg"],
+    slugSuffix: "-bracelets",
+    fallbackImages: ["/zag-bijoux.jpg", "/images-1.jpg"],
   },
   {
     key: "perlerie",
     family: "Perlerie",
     title: "Perles",
-    href: "/categorie/perlerie",
-    categorySlug: "perlerie",
-    nameKeyword: "perle",
-    fallbackImages: ["/perlerie.jpg", "/images-1.jpg", "/atelier.jpg"],
+    href: "/categorie/perlerie-perles",
+    categorySlug: "perlerie-perles",
+    fallbackImages: ["/perlerie.jpg"],
   },
   {
     key: "jeux-diy",
     family: "Jeux & DIY",
     title: "Puzzles",
     href: "/categorie/jeux-diy-puzzles",
-    categorySlug: "jeux-diy",
-    nameKeyword: "puzzle",
-    fallbackImages: ["/atelier.jpg", "/images-1.jpg", "/hero.jpg"],
+    categorySlug: "jeux-diy-puzzles",
+    fallbackImages: [],
   },
   {
     key: "lifestyle",
     family: "Lifestyle",
     title: "Maroquinerie",
     href: "/categorie/lifestyle-maroquinerie",
-    categorySlug: "lifestyle",
-    nameKeyword: "sac",
-    fallbackImages: [
-      "/charly-therapy.jpg",
-      "/charly-therapy2.jpg",
-      "/charly-thérapy3.jpg",
-    ],
+    categorySlug: "lifestyle-maroquinerie",
+    fallbackImages: [],
   },
   {
     key: "decoration-maison",
     family: "Décoration & Maison",
     title: "Décoration murale",
     href: "/categorie/decoration-maison-murale",
-    categorySlug: "decoration-maison",
-    nameKeyword: "plateau",
-    fallbackImages: ["/atelier.jpg", "/hero.jpg", "/images-1.jpg"],
+    categorySlug: "decoration-maison-murale",
+    fallbackImages: [],
   },
   {
     key: "papeterie",
@@ -88,8 +86,7 @@ const HIGHLIGHTS: Highlight[] = [
     title: "Papeterie",
     href: "/categorie/papeterie",
     categorySlug: "papeterie",
-    nameKeyword: "carnet",
-    fallbackImages: ["/images-1.jpg", "/perlerie.jpg", "/atelier.jpg"],
+    fallbackImages: [],
   },
 ];
 
@@ -103,6 +100,17 @@ export async function CategoryDiscoveryBento() {
     select: { id: true, slug: true, parentId: true },
   });
 
+  /** La catégorie et TOUS ses descendants (jusqu'au dernier niveau Hiboutik). */
+  const subtreeIds = (rootId: string): string[] => {
+    const ids = [rootId];
+    for (let i = 0; i < ids.length; i++) {
+      for (const c of categories) {
+        if (c.parentId === ids[i] && !ids.includes(c.id)) ids.push(c.id);
+      }
+    }
+    return ids;
+  };
+
   const categoryIdsBySlug = new Map<string, string[]>();
   for (const highlight of HIGHLIGHTS) {
     const root = categories.find((c) => c.slug === highlight.categorySlug);
@@ -110,10 +118,14 @@ export async function CategoryDiscoveryBento() {
       categoryIdsBySlug.set(highlight.categorySlug, []);
       continue;
     }
-    const children = categories
-      .filter((c) => c.parentId === root.id)
-      .map((c) => c.id);
-    categoryIdsBySlug.set(highlight.categorySlug, [root.id, ...children]);
+    const ids = subtreeIds(root.id);
+    const suffix = highlight.slugSuffix;
+    const scoped = suffix
+      ? categories
+          .filter((c) => ids.includes(c.id) && c.slug.endsWith(suffix))
+          .flatMap((c) => subtreeIds(c.id))
+      : ids;
+    categoryIdsBySlug.set(highlight.categorySlug, scoped);
   }
 
   const allCategoryIds = Array.from(
@@ -137,14 +149,7 @@ export async function CategoryDiscoveryBento() {
       categoryIds.includes(p.categoryId),
     );
 
-    // Mettre en premier les produits dont le nom correspond au mot-clé
-    const keywordMatches = highlight.nameKeyword
-      ? candidates.filter((p) =>
-          p.name.toLowerCase().includes(highlight.nameKeyword!.toLowerCase()),
-        )
-      : [];
-    const others = candidates.filter((p) => !keywordMatches.includes(p));
-    const ordered = [...keywordMatches, ...others];
+    const ordered = candidates;
 
     // Collecter jusqu'à MAX_IMAGES_PER_TILE images uniques
     const images: string[] = [];

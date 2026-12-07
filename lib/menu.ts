@@ -39,10 +39,6 @@ export const storefrontMainMenu: MainMenuItem[] = [
             label: "Argenté",
             href: "/categorie/bijouterie-acier-inoxydable-argente",
           },
-          {
-            label: "Boîtes à bijoux",
-            href: "/categorie/bijouterie-acier-inoxydable?type=boites",
-          },
         ],
       },
       {
@@ -103,10 +99,6 @@ export const storefrontMainMenu: MainMenuItem[] = [
             label: "Ear cuff",
             href: "/categorie/bijouterie-plaque-or-ear-cuff",
           },
-          {
-            label: "Boîtes à bijoux",
-            href: "/categorie/bijouterie-plaque-or?type=boites",
-          },
         ],
       },
     ],
@@ -119,13 +111,13 @@ export const storefrontMainMenu: MainMenuItem[] = [
         title: "Perlerie",
         links: [
           { label: "Voir tout", href: "/categorie/perlerie" },
-          { label: "Perles", href: "/categorie/perlerie?type=perles" },
-          { label: "Charms", href: "/categorie/perlerie?type=charms" },
-          { label: "Apprêts", href: "/categorie/perlerie?type=apprets" },
-          { label: "Chaînes", href: "/categorie/perlerie?type=chaines" },
-          { label: "Fils", href: "/categorie/perlerie?type=fils" },
-          { label: "Outils", href: "/categorie/perlerie?type=outils" },
-          { label: "Kits DIY", href: "/categorie/perlerie?type=kits" },
+          { label: "Perles", href: "/categorie/perlerie-perles" },
+          { label: "Charms", href: "/categorie/perlerie-charms" },
+          { label: "Apprêts", href: "/categorie/perlerie-apprets" },
+          { label: "Chaînes", href: "/categorie/perlerie-chaines" },
+          { label: "Fils", href: "/categorie/perlerie-fils" },
+          { label: "Outils", href: "/categorie/perlerie-outils" },
+          { label: "Kits DIY", href: "/categorie/perlerie-kits-diy" },
         ],
       },
     ],
@@ -139,23 +131,23 @@ export const storefrontMainMenu: MainMenuItem[] = [
         links: [
           {
             label: "100 pièces",
-            href: "/categorie/jeux-diy-puzzles?pieces=100",
+            href: "/categorie/jeux-diy-puzzles-100-pieces",
           },
           {
             label: "500 pièces",
-            href: "/categorie/jeux-diy-puzzles?pieces=500",
+            href: "/categorie/jeux-diy-puzzles-500-pieces",
           },
           {
             label: "1000 pièces",
-            href: "/categorie/jeux-diy-puzzles?pieces=1000",
+            href: "/categorie/jeux-diy-puzzles-1000-pieces",
           },
           {
             label: "1500 pièces",
-            href: "/categorie/jeux-diy-puzzles?pieces=1500",
+            href: "/categorie/jeux-diy-puzzles-1500-pieces",
           },
           {
             label: "Tapis de puzzle",
-            href: "/categorie/jeux-diy-puzzles?type=tapis",
+            href: "/categorie/jeux-diy-puzzles-tapis-de-puzzle",
           },
         ],
       },
@@ -199,15 +191,15 @@ export const storefrontMainMenu: MainMenuItem[] = [
           },
           {
             label: "Sacs lune",
-            href: "/categorie/lifestyle-maroquinerie?type=sacs-lune",
+            href: "/categorie/lifestyle-maroquinerie-sacs-lune",
           },
           {
             label: "Sacs week-end",
-            href: "/categorie/lifestyle-maroquinerie?type=sacs-week-end",
+            href: "/categorie/lifestyle-maroquinerie-sacs-week-end",
           },
           {
             label: "Porte-monnaie",
-            href: "/categorie/lifestyle-maroquinerie?type=porte-monnaie",
+            href: "/categorie/lifestyle-maroquinerie-porte-monnaie",
           },
         ],
       },
@@ -220,15 +212,15 @@ export const storefrontMainMenu: MainMenuItem[] = [
           },
           {
             label: "Pinces",
-            href: "/categorie/lifestyle-accessoires-cheveux?type=pinces",
+            href: "/categorie/lifestyle-accessoires-cheveux-pinces",
           },
           {
             label: "Mini pinces",
-            href: "/categorie/lifestyle-accessoires-cheveux?type=mini-pinces",
+            href: "/categorie/lifestyle-accessoires-cheveux-mini-pinces",
           },
           {
             label: "Barrettes",
-            href: "/categorie/lifestyle-accessoires-cheveux?type=barrettes",
+            href: "/categorie/lifestyle-accessoires-cheveux-barettes",
           },
         ],
       },
@@ -241,15 +233,15 @@ export const storefrontMainMenu: MainMenuItem[] = [
           },
           {
             label: "Carrés de soie 50×50",
-            href: "/categorie/lifestyle-foulards-bandeaux?type=carres-50",
+            href: "/categorie/lifestyle-foulards-bandeaux-carres-de-soie-50-50",
           },
           {
             label: "Foulards 100×100",
-            href: "/categorie/lifestyle-foulards-bandeaux?type=foulards-100",
+            href: "/categorie/lifestyle-foulards-bandeaux-foulards-100-100",
           },
           {
             label: "Bandeaux de soie",
-            href: "/categorie/lifestyle-foulards-bandeaux?type=bandeaux",
+            href: "/categorie/lifestyle-foulards-bandeaux-bandeaux-de-soie",
           },
         ],
       },

@@ -49,7 +49,7 @@ export function CategoryBentoTile({ href, family, title, images }: Props) {
   return (
     <Link
       href={href}
-      className="group relative aspect-square overflow-hidden border border-black/5 bg-neutral-100 shadow-soft"
+      className="group relative aspect-square overflow-hidden border border-black/5 bg-gradient-to-br from-blush-100 via-blush-50 to-white shadow-soft"
     >
       {images.map((src, i) => (
         <SafeImage
@@ -64,7 +64,13 @@ export function CategoryBentoTile({ href, family, title, images }: Props) {
         />
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+      <div
+        className={`absolute inset-0 ${
+          total > 0
+            ? "bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+            : "bg-gradient-to-t from-black/10 to-transparent"
+        }`}
+      />
 
       {/* Flèches discrètes */}
       {total > 1 && (
@@ -101,10 +107,20 @@ export function CategoryBentoTile({ href, family, title, images }: Props) {
       )}
 
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/70">
+        <p
+          className={`text-[10px] font-semibold uppercase tracking-widest ${
+            total > 0 ? "text-white/70" : "text-blush-600"
+          }`}
+        >
           {family}
         </p>
-        <p className="font-serif text-lg text-white sm:text-xl">{title}</p>
+        <p
+          className={`font-serif text-lg sm:text-xl ${
+            total > 0 ? "text-white" : "text-ink"
+          }`}
+        >
+          {title}
+        </p>
       </div>
     </Link>
   );

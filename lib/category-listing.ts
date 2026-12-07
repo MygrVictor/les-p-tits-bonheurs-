@@ -5,6 +5,7 @@ import {
   getCategoryFilterConfig,
 } from "@/lib/category-filters";
 import type { Product } from "@/lib/catalog";
+import { formatProductName } from "@/lib/product-display";
 
 export const CATEGORY_PAGE_SIZE = 20;
 
@@ -23,7 +24,12 @@ export type CategoryListingInput = {
   groups: Record<string, string | null>;
   /** Filtres par sous-catégories Hiboutik : sous[0] = 1er niveau, etc. (slug du nom). */
   sous?: (string | null)[];
+  /** Tri demandé : newest (défaut), price-asc, price-desc, name. */
+  sort?: string | null;
 };
+
+export const CATEGORY_SORTS = ["newest", "price-asc", "price-desc", "name"] as const;
+export type CategorySort = (typeof CATEGORY_SORTS)[number];
 
 export type SubcategoryGroup = {
   paramName: string;
@@ -49,6 +55,7 @@ export type CategoryListing = {
   selectedMinPrice: number | null;
   selectedMaxPrice: number | null;
   selectedGroupValues: Record<string, string | null>;
+  sort: CategorySort;
   subcategoryGroups: SubcategoryGroup[];
   selectedColor: string | null;
   availableColorIds: string[];
@@ -216,6 +223,12 @@ async function loadCategoryListing(
         : null;
   }
 
+  const sort: CategorySort = (CATEGORY_SORTS as readonly string[]).includes(
+    input.sort ?? "",
+  )
+    ? (input.sort as CategorySort)
+    : "newest";
+
   const [candidates, rawBrands] = await Promise.all([
     prisma.product.findMany({
       where: productWhere,
@@ -226,6 +239,7 @@ async function loadCategoryListing(
         price: true,
         salePrice: true,
         categoryId: true,
+        stock: true,
       },
       orderBy: { createdAt: "desc" },
     }),
@@ -314,6 +328,22 @@ async function loadCategoryListing(
         (selectedMinPrice === null || effectivePrice >= selectedMinPrice) &&
         (selectedMaxPrice === null || effectivePrice <= selectedMaxPrice)
       );
+    })
+    .sort((a, b) => {
+      // Les produits disponibles d'abord, quel que soit le tri.
+      const stockDiff = Number(b.stock > 0) - Number(a.stock > 0);
+      if (stockDiff !== 0) return stockDiff;
+      const priceA = a.salePrice ?? a.price;
+      const priceB = b.salePrice ?? b.price;
+      if (sort === "price-asc") return priceA - priceB;
+      if (sort === "price-desc") return priceB - priceA;
+      if (sort === "name") {
+        return formatProductName(a.name).title.localeCompare(
+          formatProductName(b.name).title,
+          "fr",
+        );
+      }
+      return 0; // "newest" : l'ordre de la requête (créés le plus récemment d'abord)
     })
     .map((product) => product.id);
 
@@ -410,6 +440,7 @@ async function loadCategoryListing(
     selectedMinPrice,
     selectedMaxPrice,
     selectedGroupValues,
+    sort,
     subcategoryGroups,
     selectedColor,
     availableColorIds,

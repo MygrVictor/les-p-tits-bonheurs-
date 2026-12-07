@@ -228,4 +228,36 @@ describe("Catégories — filtre Type appliqué AVANT la pagination", () => {
     const stale = await getCategoryListing({ ...base, sous: ["plaque-or", "dore"] });
     expect(stale?.totalProducts).toBe(2);
   });
+
+  it("trie par prix en gardant les produits disponibles d'abord", async () => {
+    categoryFindUniqueMock.mockResolvedValue({
+      id: "c", name: "C", slug: "c", parent: null,
+    });
+    productAggregateMock.mockResolvedValue({ _min: { price: 1 }, _max: { price: 9 } });
+    brandFindManyMock.mockResolvedValue([]);
+    const rows = [
+      { id: "cher", name: "B", tags: [], price: 3000, salePrice: null, categoryId: "c", stock: 2 },
+      { id: "rupture", name: "A", tags: [], price: 500, salePrice: null, categoryId: "c", stock: 0 },
+      { id: "pas-cher", name: "C", tags: [], price: 1000, salePrice: null, categoryId: "c", stock: 5 },
+    ];
+    productFindManyMock.mockImplementation(
+      async (args: { where: { id?: { in: string[] } } }) =>
+        args.where.id?.in
+          ? args.where.id.in.map((id) => ({
+              id, slug: id, name: id, description: "", price: 1000, salePrice: null,
+              images: [], stock: 1, status: "ACTIVE", isNew: false, tags: [],
+              brandId: "b", categoryId: "c", color: null, createdAt: new Date(), variants: [],
+            }))
+          : rows,
+    );
+    const { getCategoryListing } = await import("../category-listing");
+    const base = { slug: "c", page: 1, brands: [], color: null, minPrice: null, maxPrice: null, groups: {} };
+    const asc = await getCategoryListing({ ...base, sort: "price-asc" });
+    expect(asc?.sort).toBe("price-asc");
+    expect(asc?.products.map((p) => p.id)).toEqual(["pas-cher", "cher", "rupture"]);
+    const desc = await getCategoryListing({ ...base, sort: "price-desc" });
+    expect(desc?.products.map((p) => p.id)).toEqual(["cher", "pas-cher", "rupture"]);
+    const bad = await getCategoryListing({ ...base, sort: "n-importe-quoi" });
+    expect(bad?.sort).toBe("newest");
+  });
 });

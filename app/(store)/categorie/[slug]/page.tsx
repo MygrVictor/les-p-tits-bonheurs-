@@ -95,6 +95,7 @@ export default async function CategoryPage({
         : null,
     minPrice: toPrice(resolvedSearch.prixMin),
     maxPrice: toPrice(resolvedSearch.prixMax),
+    sort: typeof resolvedSearch.sort === "string" ? resolvedSearch.sort : null,
     sous: [1, 2, 3, 4].map((n) => {
       const value = resolvedSearch[`sous${n}`];
       return typeof value === "string" ? value : null;
@@ -176,6 +177,21 @@ export default async function CategoryPage({
     }
   }
 
+  const sortOptions = [
+    { id: "newest", label: "Nouveautés" },
+    { id: "price-asc", label: "Prix croissant" },
+    { id: "price-desc", label: "Prix décroissant" },
+    { id: "name", label: "A – Z" },
+  ];
+  const buildSortHref = (sortId: string) => {
+    const nextParams = new URLSearchParams(preservedParams.toString());
+    nextParams.delete("page");
+    if (sortId === "newest") nextParams.delete("sort");
+    else nextParams.set("sort", sortId);
+    const query = nextParams.toString();
+    return `/categorie/${category.slug}${query ? `?${query}` : ""}`;
+  };
+
   const buildPageHref = (targetPage: number) => {
     const nextParams = new URLSearchParams(preservedParams.toString());
     nextParams.set("page", String(targetPage));
@@ -242,6 +258,29 @@ export default async function CategoryPage({
             </div>
           ) : (
             <>
+              <nav
+                aria-label="Trier les produits"
+                className="flex flex-wrap items-center gap-2"
+              >
+                <span className="text-xs uppercase tracking-wider text-neutral-500">
+                  Trier par
+                </span>
+                {sortOptions.map((option) => (
+                  <Link
+                    key={option.id}
+                    href={buildSortHref(option.id)}
+                    scroll={false}
+                    aria-current={listing.sort === option.id}
+                    className={`rounded-full border px-3.5 py-1.5 text-sm transition ${
+                      listing.sort === option.id
+                        ? "border-ink bg-ink text-white"
+                        : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400"
+                    }`}
+                  >
+                    {option.label}
+                  </Link>
+                ))}
+              </nav>
               <ProductGrid products={filteredProducts} />
               {totalPages > 1 && (
                 <div className="flex items-center justify-between gap-4 rounded-3xl bg-white px-5 py-4 shadow-soft">

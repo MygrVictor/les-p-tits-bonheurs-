@@ -21,6 +21,15 @@ export type CategoryListingInput = {
   maxPrice: number | null;
   /** Valeurs brutes des filtres "Type" (paramName → option id). */
   groups: Record<string, string | null>;
+  /** Filtres par sous-catégories Hiboutik : sous[0] = 1er niveau, etc. (slug du nom). */
+  sous?: (string | null)[];
+};
+
+export type SubcategoryGroup = {
+  paramName: string;
+  title: string;
+  selected: string | null;
+  options: { id: string; label: string; helper: string }[];
 };
 
 export type CategoryListingProduct = Product & { color: string | null };
@@ -40,6 +49,7 @@ export type CategoryListing = {
   selectedMinPrice: number | null;
   selectedMaxPrice: number | null;
   selectedGroupValues: Record<string, string | null>;
+  subcategoryGroups: SubcategoryGroup[];
   selectedColor: string | null;
   availableColorIds: string[];
   brandOptions: { id: string; name: string }[];
@@ -66,6 +76,24 @@ export const getCategoryName = cachedCatalog(
     )?.name ?? null,
 );
 
+const MAX_SUB_DEPTH = 4;
+
+function nameKey(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function subgroupTitles(count: number): string[] {
+  if (count <= 1) return ["Type"];
+  if (count === 2) return ["Catégorie", "Type"];
+  if (count === 3) return ["Catégorie", "Sous-catégorie", "Type"];
+  return ["Catégorie", "Sous-catégorie", "Sous-sous-catégorie", "Type"];
+}
+
 /**
  * Charge une page de catégorie.
  *
@@ -89,7 +117,7 @@ async function loadCategoryListing(
 
   // Tous les niveaux en dessous (ex. Bijouterie > Acier inoxydable > Doré > Bracelets).
   const allCategories = await prisma.category.findMany({
-    select: { id: true, parentId: true },
+    select: { id: true, name: true, parentId: true },
   });
   const categoryIds = [category.id];
   for (let i = 0; i < categoryIds.length; i++) {
@@ -191,7 +219,14 @@ async function loadCategoryListing(
   const [candidates, rawBrands] = await Promise.all([
     prisma.product.findMany({
       where: productWhere,
-      select: { id: true, name: true, tags: true, price: true, salePrice: true },
+      select: {
+        id: true,
+        name: true,
+        tags: true,
+        price: true,
+        salePrice: true,
+        categoryId: true,
+      },
       orderBy: { createdAt: "desc" },
     }),
     prisma.brand.findMany({
@@ -201,16 +236,80 @@ async function loadCategoryListing(
     }),
   ]);
 
+  // Filtres par sous-catégories (arbre Hiboutik) : un groupe par niveau sous la
+  // catégorie courante. Les sous-catégories de même nom (ex. « Bracelets » sous
+  // Doré et sous Plaqué Or) sont regroupées en une seule option.
+  const byId = new Map(allCategories.map((c) => [c.id, c]));
+  const chainBelow = (categoryId: string) => {
+    const chain: { id: string; name: string }[] = [];
+    let current = byId.get(categoryId);
+    for (let i = 0; current && current.id !== category.id && i < 8; i++) {
+      chain.unshift(current);
+      current = current.parentId ? byId.get(current.parentId) : undefined;
+    }
+    return current?.id === category.id ? chain : [];
+  };
+  const chains = new Map(candidates.map((p) => [p.id, chainBelow(p.categoryId)]));
+  const selectedSub: (string | null)[] = [];
+  const rawSubGroups: {
+    options: { id: string; label: string; count: number }[];
+    selected: string | null;
+  }[] = [];
+  for (let depth = 0; depth < MAX_SUB_DEPTH; depth++) {
+    const counts = new Map<string, { label: string; count: number }>();
+    for (const product of candidates) {
+      const chain = chains.get(product.id) ?? [];
+      const consistent = selectedSub.every(
+        (sel, i) => !sel || (chain[i] && nameKey(chain[i].name) === sel),
+      );
+      const node = chain[depth];
+      if (!consistent || !node) continue;
+      const key = nameKey(node.name);
+      const entry = counts.get(key) ?? { label: node.name, count: 0 };
+      entry.count += 1;
+      counts.set(key, entry);
+    }
+    if (counts.size === 0) break;
+    const wanted = input.sous?.[depth] ?? null;
+    const selected = wanted && counts.has(wanted) ? wanted : null;
+    rawSubGroups.push({
+      selected,
+      options: [...counts]
+        .map(([id, v]) => ({ id, label: v.label, count: v.count }))
+        .sort((a, b) => a.label.localeCompare(b.label, "fr")),
+    });
+    selectedSub.push(selected);
+  }
+  const titles = subgroupTitles(rawSubGroups.length);
+  const subcategoryGroups: SubcategoryGroup[] = rawSubGroups.map((g, i) => ({
+    paramName: `sous${i + 1}`,
+    title: titles[i] ?? "Type",
+    selected: g.selected,
+    options: g.options.map((o) => ({
+      id: o.id,
+      label: o.label,
+      helper: `${o.count} produit${o.count > 1 ? "s" : ""}`,
+    })),
+  }));
+  // Quand l'arbre Hiboutik fournit les filtres, on n'utilise plus ceux déduits du nom.
+  const keywordGroups =
+    subcategoryGroups.length > 0 ? [] : (filterConfig?.groups ?? []);
+
   const matchingIds = candidates
     .filter((product) => {
       const effectivePrice = (product.salePrice ?? product.price) / 100;
       const tags = toStringArray(product.tags);
-      const matchesGroups = (filterConfig?.groups ?? []).every((group) => {
+      const chain = chains.get(product.id) ?? [];
+      const matchesSub = selectedSub.every(
+        (sel, i) => !sel || (chain[i] && nameKey(chain[i].name) === sel),
+      );
+      const matchesGroups = keywordGroups.every((group) => {
         const selected = selectedGroupValues[group.paramName];
         if (!selected) return true;
         return detectGroupValue({ name: product.name, tags }, group) === selected;
       });
       return (
+        matchesSub &&
         matchesGroups &&
         (selectedMinPrice === null || effectivePrice >= selectedMinPrice) &&
         (selectedMaxPrice === null || effectivePrice <= selectedMaxPrice)
@@ -311,6 +410,7 @@ async function loadCategoryListing(
     selectedMinPrice,
     selectedMaxPrice,
     selectedGroupValues,
+    subcategoryGroups,
     selectedColor,
     availableColorIds,
     brandOptions: rawBrands,

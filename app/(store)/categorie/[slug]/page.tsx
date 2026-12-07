@@ -95,6 +95,10 @@ export default async function CategoryPage({
         : null,
     minPrice: toPrice(resolvedSearch.prixMin),
     maxPrice: toPrice(resolvedSearch.prixMax),
+    sous: [1, 2, 3, 4].map((n) => {
+      const value = resolvedSearch[`sous${n}`];
+      return typeof value === "string" ? value : null;
+    }),
     groups: {
       type: typeof resolvedSearch.type === "string" ? resolvedSearch.type : null,
       pieces:
@@ -124,7 +128,10 @@ export default async function CategoryPage({
     listing.availableColorIds.includes(c.id),
   );
 
-  const filterGroups: FilterGroup[] = (filterConfig?.groups ?? []).map(
+  // Filtres venant de l'arbre Hiboutik ; à défaut, ceux déduits des mots du nom.
+  const filterGroups: FilterGroup[] = (
+    listing.subcategoryGroups.length > 0 ? [] : (filterConfig?.groups ?? [])
+  ).map(
     (group) => ({
       paramName: group.paramName,
       title: group.title,
@@ -136,6 +143,15 @@ export default async function CategoryPage({
       })),
     }),
   );
+
+  for (const group of listing.subcategoryGroups) {
+    filterGroups.push({
+      paramName: group.paramName,
+      title: group.title,
+      selected: group.selected,
+      options: group.options,
+    });
+  }
 
   if (isColorHub && colorOptions.length > 0) {
     filterGroups.push({

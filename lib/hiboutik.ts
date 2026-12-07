@@ -109,6 +109,7 @@ export type HiboutikSyncReport = {
   created: number;
   matched: number;
   updated: number;
+  renamed: number;
   unmatchedSiteSkus: string[];
   imagesImported: number;
   imagesRemaining: number;
@@ -702,6 +703,32 @@ async function applyStockUpdates(
   return updates.length;
 }
 
+/** Nom affiché au client : celui de la caisse, sans code-barres (suite de 8 chiffres ou plus). */
+function customerName(model: string | undefined): string {
+  return (model ?? "")
+    .replace(/\b\d{8,}\b/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+/** Recopie les noms de la caisse (par lots transactionnels). */
+async function applyNameUpdates(
+  updates: { id: string; name: string }[],
+): Promise<number> {
+  for (let i = 0; i < updates.length; i += STOCK_UPDATE_BATCH) {
+    const chunk = updates.slice(i, i + STOCK_UPDATE_BATCH);
+    await prisma.$transaction(
+      chunk.map((u) =>
+        prisma.product.update({
+          where: { id: u.id },
+          data: { name: u.name },
+        }),
+      ),
+    );
+  }
+  return updates.length;
+}
+
 /** Clés possibles d'un produit caisse côté site (même règle que l'index de syncStockFromHiboutik). */
 function hiboutikKeys(p: HiboutikProduct): string[] {
   return [
@@ -737,6 +764,7 @@ export async function syncStockForHiboutikProducts(
   productIds: number[],
 ): Promise<{ updated: number }> {
   const updates: { id: string; stock: number }[] = [];
+  const nameUpdates: { id: string; name: string }[] = [];
 
   for (const productId of productIds) {
     const [product, stockRows] = await Promise.all([
@@ -756,13 +784,16 @@ export async function syncStockForHiboutikProducts(
           sku: { equals: key, mode: "insensitive" as const },
         })),
       },
-      select: { id: true, stock: true },
+      select: { id: true, stock: true, name: true },
     });
+    const name = customerName(product.product_model);
     for (const sp of siteProducts) {
       if (sp.stock !== stock) updates.push({ id: sp.id, stock });
+      if (name && name !== sp.name) nameUpdates.push({ id: sp.id, name });
     }
   }
 
+  await applyNameUpdates(nameUpdates);
   return { updated: await applyStockUpdates(updates) };
 }
 
@@ -806,12 +837,13 @@ export async function syncStockFromHiboutik(
 
   const siteProducts = await prisma.product.findMany({
     where: { sku: { not: null } },
-    select: { id: true, sku: true, stock: true },
+    select: { id: true, sku: true, stock: true, name: true },
   });
 
   let matched = 0;
   const unmatchedSiteSkus: string[] = [];
   const stockUpdates: { id: string; stock: number }[] = [];
+  const nameUpdates: { id: string; name: string }[] = [];
 
   for (const sp of siteProducts) {
     const hp = byKey.get(norm(sp.sku));
@@ -820,6 +852,9 @@ export async function syncStockFromHiboutik(
       continue;
     }
     matched++;
+    // Le nom vient de la caisse (sans code-barres).
+    const name = customerName(hp.product_model);
+    if (name && name !== sp.name) nameUpdates.push({ id: sp.id, name });
     // Produit sans gestion de stock côté caisse : on ne touche pas au site.
     if (!hasStockData || hp.product_stock_management === 0) continue;
     const stock = Math.max(0, stockById.get(hp.product_id) ?? 0);
@@ -827,6 +862,7 @@ export async function syncStockFromHiboutik(
   }
 
   const updated = await applyStockUpdates(stockUpdates);
+  const renamed = await applyNameUpdates(nameUpdates);
 
   const images = options.withImages
     ? await backfillImages(byKey)
@@ -837,6 +873,7 @@ export async function syncStockFromHiboutik(
     created,
     matched,
     updated,
+    renamed,
     unmatchedSiteSkus,
     imagesImported: images.imported,
     imagesRemaining: images.remaining,

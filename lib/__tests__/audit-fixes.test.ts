@@ -163,4 +163,69 @@ describe("Catégories — filtre Type appliqué AVANT la pagination", () => {
       colliers.slice(20).map((p) => p.id),
     );
   });
+
+  it("filtre par sous-catégories de l'arbre Hiboutik", async () => {
+    categoryFindUniqueMock.mockResolvedValue({
+      id: "bij",
+      name: "Bijouterie",
+      slug: "bijouterie",
+      parent: null,
+    });
+    categoryFindManyMock.mockResolvedValue([
+      { id: "bij", name: "Bijouterie", parentId: null },
+      { id: "acier", name: "acier inoxydable", parentId: "bij" },
+      { id: "plaque", name: "Plaqué or", parentId: "bij" },
+      { id: "dore", name: "doré", parentId: "acier" },
+      { id: "dore-br", name: "bracelets", parentId: "dore" },
+      { id: "plaque-br", name: "bracelets", parentId: "plaque" },
+      { id: "plaque-co", name: "colliers", parentId: "plaque" },
+    ]);
+    productAggregateMock.mockResolvedValue({
+      _min: { price: 1000 },
+      _max: { price: 5000 },
+    });
+    brandFindManyMock.mockResolvedValue([]);
+    const candidates = [
+      { id: "a", name: "A", tags: [], price: 2000, salePrice: null, categoryId: "dore-br" },
+      { id: "b", name: "B", tags: [], price: 2000, salePrice: null, categoryId: "plaque-br" },
+      { id: "c", name: "C", tags: [], price: 2000, salePrice: null, categoryId: "plaque-co" },
+      { id: "d", name: "D", tags: [], price: 2000, salePrice: null, categoryId: "bij" },
+    ];
+    productFindManyMock.mockImplementation(
+      async (args: { where: { id?: { in: string[] } } }) =>
+        args.where.id?.in
+          ? args.where.id.in.map((id) => ({
+              id, slug: id, name: id, description: "", price: 2000, salePrice: null,
+              images: [], stock: 1, status: "ACTIVE", isNew: false, tags: [],
+              brandId: "b", categoryId: "bij", color: null, createdAt: new Date(), variants: [],
+            }))
+          : candidates,
+    );
+
+    const { getCategoryListing } = await import("../category-listing");
+    const base = { slug: "bijouterie", page: 1, brands: [], color: null, minPrice: null, maxPrice: null, groups: {} };
+
+    const all = await getCategoryListing(base);
+    expect(all?.totalProducts).toBe(4);
+    expect(all?.subcategoryGroups[0].options.map((o) => o.label)).toEqual([
+      "acier inoxydable",
+      "Plaqué or",
+    ]);
+
+    // « Plaqué or » → 2 produits, et le niveau suivant propose bracelets/colliers.
+    const plaque = await getCategoryListing({ ...base, sous: ["plaque-or"] });
+    expect(plaque?.products.map((p) => p.id).sort()).toEqual(["b", "c"]);
+    expect(plaque?.subcategoryGroups[1].options.map((o) => o.id)).toEqual([
+      "bracelets",
+      "colliers",
+    ]);
+
+    // Acier inoxydable → le niveau suivant est « doré » ; puis ses bracelets.
+    const dore = await getCategoryListing({ ...base, sous: ["acier-inoxydable", "dore", "bracelets"] });
+    expect(dore?.products.map((p) => p.id)).toEqual(["a"]);
+
+    // Une sélection incohérente avec le niveau du dessus est ignorée.
+    const stale = await getCategoryListing({ ...base, sous: ["plaque-or", "dore"] });
+    expect(stale?.totalProducts).toBe(2);
+  });
 });

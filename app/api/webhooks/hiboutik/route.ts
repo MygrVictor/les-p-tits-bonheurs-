@@ -68,7 +68,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const report = await syncStockFromHiboutik();
+    // `?images=1` : importe aussi les photos manquantes (par lots : relancer
+    // tant que `imagesRemaining` > 0). Désactivé par défaut pour rester rapide.
+    const withImages = new URL(request.url).searchParams.get("images") === "1";
+    const report = await syncStockFromHiboutik({ withImages });
     revalidateCatalog();
     return NextResponse.json({
       ok: true,

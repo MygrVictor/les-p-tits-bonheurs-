@@ -589,6 +589,8 @@ const MAX_IMPORTED_IMAGES = 6;
 // (limite le temps d'exécution serverless ; relancer la synchro pour la suite).
 const IMAGE_PRODUCTS_PER_RUN = 12;
 const IMAGE_CONCURRENCY = 4;
+/** Budget temps d'un passage (les fonctions serverless ont une durée maximale). */
+const IMAGE_TIME_BUDGET_MS = 40_000;
 
 /** Les URLs d'images Hiboutik exigent l'authentification : on télécharge avec les identifiants. */
 async function downloadHiboutikImage(url: string): Promise<Buffer | null> {
@@ -661,11 +663,22 @@ async function backfillImages(
     })
   ).filter((p) => Array.isArray(p.images) && p.images.length === 0);
 
-  const batch = candidates.slice(0, IMAGE_PRODUCTS_PER_RUN);
+  // On parcourt TOUS les candidats : ceux que Hiboutik n'a pas de photo pour
+  // sont simplement sautés (avant, les 12 premiers sans photo bloquaient la file).
+  // Seuls les produits réellement importés comptent dans la limite d'un passage.
+  const startedAt = Date.now();
   let imported = 0;
+  let examined = 0;
 
-  for (let i = 0; i < batch.length; i += IMAGE_CONCURRENCY) {
-    const chunk = batch.slice(i, i + IMAGE_CONCURRENCY);
+  for (let i = 0; i < candidates.length; i += IMAGE_CONCURRENCY) {
+    if (
+      imported >= IMAGE_PRODUCTS_PER_RUN ||
+      Date.now() - startedAt > IMAGE_TIME_BUDGET_MS
+    ) {
+      break;
+    }
+    const chunk = candidates.slice(i, i + IMAGE_CONCURRENCY);
+    examined += chunk.length;
     await Promise.all(
       chunk.map(async (sp) => {
         const hp = byKey.get(norm(sp.sku));
@@ -681,7 +694,7 @@ async function backfillImages(
     );
   }
 
-  return { imported, remaining: Math.max(0, candidates.length - batch.length) };
+  return { imported, remaining: Math.max(0, candidates.length - examined) };
 }
 
 const STOCK_UPDATE_BATCH = 50;

@@ -185,14 +185,36 @@ export default async function CategoryPage({
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <p className="text-sm uppercase tracking-[0.3em] text-blush-600">
-          Catalogue
-        </p>
-        <h1 className="font-serif text-4xl text-ink">{category.name}</h1>
-        <p className="max-w-2xl text-sm text-neutral-600">
-          {filterResult.success
-            ? `Page ${filterResult.data.page} · Tri ${filterResult.data.sort}`
-            : "Résultats sélectionnés avec validation stricte."}
+        <nav aria-label="Fil d'Ariane" className="text-xs text-neutral-500">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li className="flex items-center gap-1.5">
+              <Link href="/" className="transition hover:text-ink">
+                Accueil
+              </Link>
+              <span aria-hidden>›</span>
+            </li>
+            {category.parent && (
+              <li className="flex items-center gap-1.5">
+                <Link
+                  href={`/categorie/${category.parent.slug}`}
+                  className="transition hover:text-ink"
+                >
+                  {category.parent.name}
+                </Link>
+                <span aria-hidden>›</span>
+              </li>
+            )}
+            <li className="text-ink">{category.name}</li>
+          </ol>
+        </nav>
+        <h1 className="font-serif text-4xl text-ink sm:text-5xl">
+          {category.name}
+        </h1>
+        <p className="text-sm text-neutral-500">
+          {listing.totalProducts === 0
+            ? "Bientôt de nouvelles pépites par ici"
+            : `${listing.totalProducts} article${listing.totalProducts > 1 ? "s" : ""}`}
+          {totalPages > 1 ? ` · page ${page} sur ${totalPages}` : ""}
         </p>
       </header>
 

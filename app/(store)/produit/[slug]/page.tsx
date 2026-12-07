@@ -1,7 +1,11 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { SafeImage } from "@/components/ui/image";
+import Link from "next/link";
+import { Truck, ShieldCheck, Gift } from "lucide-react";
+import { ProductGallery } from "@/components/store/product-gallery";
+import { ProductGrid } from "@/components/store/product-grid";
+import { formatProductName } from "@/lib/product-display";
 import { getProductById } from "@/lib/catalog";
 import { slugSchema } from "@/lib/validations/catalog";
 import { prisma } from "@/lib/prisma";
@@ -27,7 +31,14 @@ const findActiveProduct = cache((slug: string) =>
     },
     include: {
       brand: { select: { name: true } },
-      category: { select: { name: true } },
+      category: {
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          parent: { select: { name: true, slug: true } },
+        },
+      },
     },
   }),
 );
@@ -89,6 +100,8 @@ export default async function ProductPage({
           salePrice: dbProduct.salePrice ? dbProduct.salePrice / 100 : null,
           brandName: dbProduct.brand.name,
           categoryName: dbProduct.category.name,
+          categorySlug: dbProduct.category.slug,
+          parentCategory: dbProduct.category.parent,
           stock: dbProduct.stock,
         }
       : staticProduct
@@ -101,6 +114,8 @@ export default async function ProductPage({
             salePrice: staticProduct.salePrice ?? null,
             brandName: staticProduct.brandId,
             categoryName: staticProduct.categoryId,
+            categorySlug: null as string | null,
+            parentCategory: null as { name: string; slug: string } | null,
             stock: staticProduct.stock,
           }
         : null;
@@ -109,72 +124,206 @@ export default async function ProductPage({
     notFound();
   }
 
+  const display = formatProductName(product.name);
+  const price = product.salePrice ?? product.price;
+  const outOfStock = product.stock <= 0;
+
+  // Produits de la même catégorie, avec photo, pour donner envie de continuer.
+  const relatedRows = dbProduct
+    ? await prisma.product.findMany({
+        where: {
+          categoryId: dbProduct.category.id,
+          status: "ACTIVE",
+          id: { not: dbProduct.id },
+        },
+        orderBy: { createdAt: "desc" },
+        take: 4,
+        select: {
+          slug: true,
+          name: true,
+          description: true,
+          price: true,
+          salePrice: true,
+          images: true,
+          stock: true,
+          isNew: true,
+          brandId: true,
+          categoryId: true,
+          createdAt: true,
+        },
+      })
+    : [];
+  const related = relatedRows.map((row) => ({
+    id: row.slug,
+    name: row.name,
+    description: row.description,
+    price: row.price / 100,
+    salePrice: row.salePrice ? row.salePrice / 100 : null,
+    brandId: row.brandId,
+    categoryId: row.categoryId,
+    images: toStringArray(row.images),
+    stock: row.stock,
+    status: "active" as const,
+    isNew: row.isNew,
+    tags: [] as string[],
+    variants: [],
+    stones: [],
+  }));
+
+  const crumbs = [
+    { label: "Accueil", href: "/" },
+    ...(product.parentCategory
+      ? [
+          {
+            label: product.parentCategory.name,
+            href: `/categorie/${product.parentCategory.slug}`,
+          },
+        ]
+      : []),
+    ...(product.categorySlug
+      ? [
+          {
+            label: product.categoryName,
+            href: `/categorie/${product.categorySlug}`,
+          },
+        ]
+      : []),
+  ];
+
   return (
-    <div className="space-y-8">
-      <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {product.images.map((image, index) => (
-            <div
-              key={image}
-              className="overflow-hidden rounded-3xl bg-white shadow-soft"
-            >
-              <SafeImage
-                src={image}
-                alt={product.name}
-                width={900}
-                height={1100}
-                // 1re image = LCP de la page : chargée immédiatement.
-                priority={index === 0}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-                placeholder="blur"
-                blurDataURL="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-                className="h-full w-full object-cover transition duration-200 hover:scale-105"
-              />
-            </div>
+    <div className="space-y-12">
+      <nav aria-label="Fil d'Ariane" className="text-xs text-neutral-500">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          {crumbs.map((crumb) => (
+            <li key={crumb.href} className="flex items-center gap-1.5">
+              <Link href={crumb.href} className="transition hover:text-ink">
+                {crumb.label}
+              </Link>
+              <span aria-hidden>›</span>
+            </li>
           ))}
-        </div>
-        <div className="space-y-6 rounded-3xl bg-white p-8 shadow-soft">
-          <div className="space-y-2">
-            <p className="text-sm uppercase tracking-[0.3em] text-blush-600">
-              Produit
+          <li className="text-ink">{display.title}</li>
+        </ol>
+      </nav>
+
+      <section className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <ProductGallery images={product.images} alt={display.title} />
+
+        <div className="space-y-7 lg:pt-2">
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blush-600">
+              {display.type ?? product.brandName}
             </p>
-            <div className="flex items-start justify-between gap-2">
-              <h1 className="font-serif text-4xl text-ink">{product.name}</h1>
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">
+                {display.title}
+              </h1>
               <WishlistButton
                 productId={product.id}
                 size={22}
-                className="mt-1 shrink-0"
+                className="mt-2 shrink-0"
               />
             </div>
-            <p className="text-sm text-neutral-500">
-              Marque {product.brandName} · Catégorie {product.categoryName}
-            </p>
+            {display.type && (
+              <p className="text-sm text-neutral-500">
+                {display.type} · {product.brandName}
+              </p>
+            )}
           </div>
-          <p className="text-base leading-8 text-neutral-700">
-            {product.description}
-          </p>
-          <div className="flex items-center gap-3">
-            <span className="text-3xl font-semibold text-blush-700">
-              {product.salePrice ?? product.price} €
-            </span>
+
+          <div className="flex items-baseline gap-3 border-y border-neutral-100 py-5">
+            <span className="text-3xl font-semibold text-ink">{price} €</span>
             {product.salePrice ? (
-              <span className="text-sm text-neutral-400 line-through">
+              <span className="text-base text-neutral-400 line-through">
                 {product.price} €
               </span>
             ) : null}
+            <span
+              className={`ml-auto inline-flex items-center gap-1.5 text-sm font-medium ${
+                outOfStock
+                  ? "text-neutral-400"
+                  : product.stock <= 3
+                    ? "text-amber-600"
+                    : "text-emerald-600"
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  outOfStock
+                    ? "bg-neutral-300"
+                    : product.stock <= 3
+                      ? "bg-amber-500"
+                      : "bg-emerald-500"
+                }`}
+              />
+              {outOfStock
+                ? "Momentanément indisponible"
+                : product.stock <= 3
+                  ? `Plus que ${product.stock} en stock`
+                  : "En stock"}
+            </span>
           </div>
+
+          {product.description.trim() && (
+            <p className="text-base leading-8 text-neutral-700">
+              {product.description}
+            </p>
+          )}
+
+          {display.specs.length > 0 && (
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-2xl bg-blush-50/60 p-5 text-sm">
+              <div>
+                <dt className="text-xs uppercase tracking-wider text-neutral-500">
+                  Marque
+                </dt>
+                <dd className="font-medium text-ink">{product.brandName}</dd>
+              </div>
+              {display.specs.map((spec, index) => (
+                <div key={spec}>
+                  <dt className="text-xs uppercase tracking-wider text-neutral-500">
+                    {index === 0 ? "Matière" : "Dimensions"}
+                  </dt>
+                  <dd className="font-medium text-ink">{spec}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
           <AddToCartActions
             productId={product.id}
             name={product.name}
-            price={Math.round((product.salePrice ?? product.price) * 100)}
+            price={Math.round(price * 100)}
             salePrice={
               product.salePrice ? Math.round(product.salePrice * 100) : null
             }
             image={product.images[0] ?? ""}
             stock={product.stock}
           />
+
+          <ul className="space-y-3 border-t border-neutral-100 pt-6 text-sm text-neutral-600">
+            <li className="flex items-center gap-3">
+              <Truck size={18} className="shrink-0 text-blush-600" />
+              Livraison en France en 3 à 5 jours ouvrés, à domicile ou en point relais
+            </li>
+            <li className="flex items-center gap-3">
+              <ShieldCheck size={18} className="shrink-0 text-blush-600" />
+              Paiement par carte 100 % sécurisé
+            </li>
+            <li className="flex items-center gap-3">
+              <Gift size={18} className="shrink-0 text-blush-600" />
+              Sélectionné et préparé avec soin par Pauline
+            </li>
+          </ul>
         </div>
       </section>
+
+      {related.length > 0 && (
+        <section className="space-y-5">
+          <h2 className="font-serif text-3xl text-ink">Vous aimerez aussi</h2>
+          <ProductGrid products={related} />
+        </section>
+      )}
+
       <ProductReviews productId={product.id} />
     </div>
   );

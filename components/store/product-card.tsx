@@ -3,8 +3,11 @@ import { SafeImage } from "@/components/ui/image";
 import { Product } from "@/lib/catalog";
 import { WishlistButton } from "@/components/store/wishlist-button";
 import { QuickAddToCart } from "@/components/store/quick-add-to-cart";
+import { formatProductName } from "@/lib/product-display";
 
 export function ProductCard({ product }: Readonly<{ product: Product }>) {
+  const display = formatProductName(product.name);
+  const outOfStock = product.stock <= 0;
   const displayedPrice = product.salePrice ?? product.price;
   const hasDiscount =
     typeof product.salePrice === "number" && product.salePrice < product.price;
@@ -15,7 +18,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
         <div className="relative aspect-square overflow-hidden bg-blush-50 sm:aspect-[10/11]">
           <SafeImage
             src={product.images[0]}
-            alt={product.name}
+            alt={display.title}
             width={800}
             height={1000}
             // Grille 2 col. mobile, 3 tablette, 4 desktop : sans `sizes`, un
@@ -24,7 +27,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             loading="lazy"
             placeholder="blur"
             blurDataURL="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${outOfStock ? "opacity-80" : ""}`}
           />
           <div className="absolute right-3 top-3">
             <WishlistButton
@@ -39,12 +42,22 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             </span>
           </div>
         </div>
-        <div className="space-y-2 p-3 sm:p-4">
-          <h3 className="line-clamp-2 min-h-[2.75rem] font-serif text-base leading-snug text-ink sm:text-lg">
-            {product.name}
+        <div className="space-y-1.5 p-3 sm:p-4">
+          {display.type && (
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blush-600">
+              {display.type}
+            </p>
+          )}
+          <h3 className="line-clamp-2 font-serif text-lg leading-snug text-ink sm:text-xl">
+            {display.title}
           </h3>
-          <div className="flex items-end justify-between gap-2">
-            <div className="flex items-center gap-2">
+          {display.specs.length > 0 && (
+            <p className="line-clamp-1 text-xs text-neutral-500">
+              {display.specs.join(" · ")}
+            </p>
+          )}
+          <div className="flex items-end justify-between gap-2 pt-1">
+            <div className="flex items-baseline gap-2">
               <p className="text-base font-semibold text-ink sm:text-lg">
                 {displayedPrice} €
               </p>
@@ -54,13 +67,31 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
                 </p>
               )}
             </div>
-            <span className="text-[11px] text-neutral-500">
-              {product.stock > 0 ? "En stock" : "Rupture"}
+            <span
+              className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+                outOfStock
+                  ? "text-neutral-400"
+                  : product.stock <= 3
+                    ? "text-amber-600"
+                    : "text-emerald-600"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  outOfStock
+                    ? "bg-neutral-300"
+                    : product.stock <= 3
+                      ? "bg-amber-500"
+                      : "bg-emerald-500"
+                }`}
+              />
+              {outOfStock
+                ? "Indisponible"
+                : product.stock <= 3
+                  ? `Plus que ${product.stock}`
+                  : "En stock"}
             </span>
           </div>
-          <p className="line-clamp-2 text-xs leading-5 text-neutral-600 sm:text-sm sm:leading-6">
-            {product.description}
-          </p>
         </div>
       </Link>
       <div className="flex items-center justify-between border-t border-neutral-100 px-3 py-2.5 sm:px-4 sm:py-3">
@@ -68,7 +99,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
           href={`/produit/${product.id}`}
           className="text-xs font-medium text-neutral-500 transition hover:text-ink"
         >
-          Voir le détail
+          Voir la fiche
         </Link>
         <QuickAddToCart product={product} />
       </div>

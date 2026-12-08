@@ -84,16 +84,6 @@ export function NewBrandsCarousel() {
 
                 {/* Texte */}
                 <div className="relative z-10 flex flex-col justify-center gap-5 px-6 pb-4 pt-8 sm:px-10 lg:col-span-6 lg:py-14 lg:pl-14">
-                  {brand.tagline && (
-                    <span
-                      className={`inline-flex w-fit items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary shadow-sm transition-all duration-700 ${
-                        active ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-                      }`}
-                    >
-                      ✦ {brand.tagline}
-                    </span>
-                  )}
-
                   <h3
                     className={`font-brand text-5xl font-bold italic leading-[0.95] text-ink transition-all delay-100 duration-700 sm:text-6xl lg:text-7xl ${
                       active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"

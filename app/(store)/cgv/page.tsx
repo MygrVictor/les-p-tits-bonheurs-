@@ -38,7 +38,7 @@ export default function CgvPage() {
             Les commandes sont livrées à domicile en France, au tarif fixe de
             5,90 € (Colissimo, 2 à 4 jours ouvrés) ou 11,90 € (Chronopost
             Express, 1 à 2 jours ouvrés). La livraison standard est offerte dès
-            50 € d&apos;achats. Le mode de livraison se choisit avant le
+            100 € d&apos;achats. Le mode de livraison se choisit avant le
             paiement.
           </p>
         </div>

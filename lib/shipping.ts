@@ -44,9 +44,9 @@ export const ALLOWED_SHIPPING_COUNTRIES: ShippingCountry[] = ["FR"];
 /**
  * Seuil de commande (en centimes) à partir duquel les frais de port
  * standard sont offerts. Mettre à 0 pour désactiver.
- * Ex: 5000 = 50 €
+ * Ex: 10000 = 100 €
  */
-export const FREE_SHIPPING_THRESHOLD_CENTS = 5000; // 50 €
+export const FREE_SHIPPING_THRESHOLD_CENTS = 10000; // 100 €
 
 export function isShippingCountry(value: string): value is ShippingCountry {
   return (ALLOWED_SHIPPING_COUNTRIES as string[]).includes(value);

@@ -303,7 +303,7 @@ export default async function ProductPage({
           <ul className="space-y-3 border-t border-neutral-100 pt-6 text-sm text-neutral-600">
             <li className="flex items-center gap-3">
               <Truck size={18} className="shrink-0 text-blush-600" />
-              Livraison à domicile en France en 2 à 4 jours ouvrés (Colissimo), offerte dès 50 €
+              Livraison à domicile en France en 2 à 4 jours ouvrés (Colissimo), offerte dès 100 €
             </li>
             <li className="flex items-center gap-3">
               <ShieldCheck size={18} className="shrink-0 text-blush-600" />

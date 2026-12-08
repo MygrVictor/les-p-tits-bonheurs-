@@ -41,7 +41,7 @@ describe("getShippingOptionsForCountry", () => {
   });
 
   it("offers free standard delivery when threshold is reached, express stays paid", () => {
-    const opts = getShippingOptionsForCountry("FR", 5000);
+    const opts = getShippingOptionsForCountry("FR", 10000);
     expect(opts[0].shipping_rate_data.fixed_amount.amount).toBe(0);
     expect(opts[0].shipping_rate_data.display_name).toContain("Offerts");
     expect(opts[1].shipping_rate_data.fixed_amount.amount).toBe(1190);

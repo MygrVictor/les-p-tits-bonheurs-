@@ -1,153 +1,215 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/image";
-import { newBrands, type NewBrand } from "@/lib/new-brands";
+import { newBrands } from "@/lib/new-brands";
 
-/** Une slide = les 3 photos d'UNE marque, collées côte à côte (sans gap, angles carrés). */
-function BrandSlidePhotos({
-  brand,
-  brandIndex,
-}: Readonly<{ brand: NewBrand; brandIndex: number }>) {
-  const photos = brand.images.slice(0, 3);
+/** Durée d'affichage d'une marque avant de passer à la suivante. */
+const ROTATION_MS = 7000;
 
-  return (
-    <div className="flex w-full shrink-0 snap-start">
-      {photos.map((src, i) => (
-        <div
-          key={`${brand.id}-${i}`}
-          className="relative aspect-[3/4] flex-1 overflow-hidden bg-neutral-100 sm:aspect-[4/5]"
-        >
-          <SafeImage
-            src={src}
-            alt={`${brand.name} — photo ${i + 1}`}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 33vw, 25vw"
-            priority={brandIndex === 0 && i === 0}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
+/**
+ * Vitrine des marques en haut de l'accueil : panneau texte (logo, accroche,
+ * bouton) + mosaïque de photos, qui défile d'une marque à l'autre.
+ */
 export function NewBrandsCarousel() {
-  const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const scrollToSlide = (index: number) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({ left: el.clientWidth * index, behavior: "smooth" });
-  };
-
-  const scrollByOne = (direction: 1 | -1) => {
-    scrollToSlide(
-      Math.min(Math.max(activeIndex + direction, 0), newBrands.length - 1),
-    );
-  };
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    const handleScroll = () => {
-      const index = Math.round(el.scrollLeft / el.clientWidth);
-      setActiveIndex(index);
-    };
-
-    el.addEventListener("scroll", handleScroll, { passive: true });
-    return () => el.removeEventListener("scroll", handleScroll);
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(query.matches);
+    const onChange = () => setReducedMotion(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
+
+  const autoPlay = newBrands.length > 1 && !paused && !reducedMotion;
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = setTimeout(
+      () => setActiveIndex((i) => (i + 1) % newBrands.length),
+      ROTATION_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [autoPlay, activeIndex]);
 
   if (newBrands.length === 0) return null;
 
-  const activeBrand = newBrands[activeIndex] ?? newBrands[0];
+  const brand = newBrands[activeIndex] ?? newBrands[0];
+  const [mainPhoto, topPhoto, bottomPhoto] = brand.images;
+  const positions = brand.imagePositions ?? [];
+  const position = (i: number) => ({ objectPosition: positions[i] ?? "center" });
 
   return (
-    <section className="space-y-4">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-          ✦ Nouveau dans la boutique
-        </p>
-        <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
-          Nouveautés
-        </h2>
-      </div>
-
-      {/* Piste défilante — 1 slide = 1 marque + ses 3 photos */}
-      <div className="relative">
-        <div
-          ref={scrollRef}
-          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
-        >
-          {newBrands.map((brand, index) => (
-            <BrandSlidePhotos key={brand.id} brand={brand} brandIndex={index} />
-          ))}
+    <section
+      className="space-y-5"
+      aria-label="Nos marques"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            ✦ Coup de cœur de la boutique
+          </p>
+          <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
+            Nos marques
+          </h2>
         </div>
-
-        {newBrands.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => scrollByOne(-1)}
-              disabled={activeIndex === 0}
-              aria-label="Marque précédente"
-              className="absolute left-2 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/90 p-2 text-ink shadow-md transition hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:flex"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByOne(1)}
-              disabled={activeIndex === newBrands.length - 1}
-              aria-label="Marque suivante"
-              className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center justify-center rounded-full bg-white/90 p-2 text-ink shadow-md transition hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:flex"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </>
-        )}
+        <p className="max-w-sm text-sm text-neutral-500">
+          Des créateurs et des maisons choisis un par un, à retrouver en
+          boutique et ici.
+        </p>
       </div>
 
-      {/* Étiquette de la marque active — se met à jour au fil du défilement */}
-      <Link
-        href={activeBrand.href}
-        className="group flex items-center justify-between"
-      >
-        <div className="flex items-center gap-3">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-primary" />
-          <span className="font-serif text-base text-ink sm:text-lg">
-            {activeBrand.name}
-          </span>
-          {activeBrand.tagline && (
-            <span className="hidden text-xs uppercase tracking-widest text-neutral-400 sm:inline">
-              · {activeBrand.tagline}
-            </span>
+      <div className="overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-blush-100 lg:grid lg:grid-cols-12">
+        {/* Mosaïque de photos */}
+        <div
+          key={`photos-${brand.id}`}
+          className="grid h-[300px] grid-cols-5 grid-rows-2 gap-1.5 p-1.5 sm:h-[400px] lg:order-2 lg:col-span-7 lg:h-[540px]"
+        >
+          {mainPhoto && (
+            <div className="relative col-span-3 row-span-2 animate-brand-photo-in overflow-hidden rounded-[1.5rem] bg-neutral-100">
+              <SafeImage
+                src={mainPhoto}
+                alt={`${brand.name} — univers de la marque`}
+                fill
+                className="object-cover"
+                style={position(0)}
+                sizes="(max-width: 1024px) 60vw, 36vw"
+                priority={activeIndex === 0}
+              />
+            </div>
+          )}
+          {topPhoto && (
+            <div className="relative col-span-2 animate-brand-photo-in overflow-hidden rounded-[1.5rem] bg-neutral-100 [animation-delay:120ms]">
+              <SafeImage
+                src={topPhoto}
+                alt={`${brand.name} — photo 2`}
+                fill
+                className="object-cover"
+                style={position(1)}
+                sizes="(max-width: 1024px) 40vw, 24vw"
+              />
+            </div>
+          )}
+          {bottomPhoto && (
+            <div className="relative col-span-2 animate-brand-photo-in overflow-hidden rounded-[1.5rem] bg-neutral-100 [animation-delay:240ms]">
+              <SafeImage
+                src={bottomPhoto}
+                alt={`${brand.name} — photo 3`}
+                fill
+                className="object-cover"
+                style={position(2)}
+                sizes="(max-width: 1024px) 40vw, 24vw"
+              />
+            </div>
           )}
         </div>
-        <span className="shrink-0 text-xs font-medium uppercase tracking-widest text-primary transition group-hover:underline">
-          Voir la collection →
-        </span>
-      </Link>
 
-      {/* Points de pagination — 1 par marque */}
+        {/* Panneau texte */}
+        <div
+          key={`text-${brand.id}`}
+          className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:order-1 lg:col-span-5"
+          style={{ backgroundColor: brand.accent ?? "#fdecef" }}
+        >
+          <div className="animate-brand-in space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-ink/50">
+              Marque {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(newBrands.length).padStart(2, "0")}
+            </p>
+
+            {brand.logo && (
+              <div className="relative h-24 w-56 overflow-hidden rounded-2xl bg-white shadow-sm">
+                <SafeImage
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  fill
+                  className="object-contain"
+                  style={{ transform: `scale(${brand.logoScale ?? 1})` }}
+                  sizes="224px"
+                />
+              </div>
+            )}
+
+            <div>
+              <h3 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">
+                {brand.name}
+              </h3>
+              {brand.tagline && (
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+                  {brand.tagline}
+                </p>
+              )}
+            </div>
+
+            {brand.description && (
+              <p className="max-w-md text-sm leading-relaxed text-ink/70 sm:text-base">
+                {brand.description}
+              </p>
+            )}
+
+            <Link
+              href={brand.href}
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary"
+            >
+              Découvrir la collection
+              <ArrowRight
+                size={16}
+                className="transition group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Sélecteur de marque avec barre de progression */}
       {newBrands.length > 1 && (
-        <div className="flex justify-center gap-1.5">
-          {newBrands.map((brand, i) => (
-            <button
-              key={brand.id}
-              type="button"
-              onClick={() => scrollToSlide(i)}
-              aria-label={`Voir ${brand.name}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === activeIndex ? "w-6 bg-primary" : "w-1.5 bg-neutral-300"
-              }`}
-            />
-          ))}
+        <div className="flex gap-3">
+          {newBrands.map((item, i) => {
+            const isActive = i === activeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(i)}
+                aria-label={`Voir ${item.name}`}
+                aria-current={isActive}
+                className="group flex-1 text-left"
+              >
+                <span
+                  className={`block truncate text-xs font-semibold uppercase tracking-widest transition ${
+                    isActive
+                      ? "text-ink"
+                      : "text-neutral-400 group-hover:text-neutral-600"
+                  }`}
+                >
+                  {item.name}
+                </span>
+                <span className="mt-2 block h-0.5 overflow-hidden rounded-full bg-neutral-200">
+                  <span
+                    key={isActive ? `run-${activeIndex}` : "idle"}
+                    className={`block h-full origin-left bg-primary ${
+                      isActive && autoPlay ? "animate-[brand-progress_7s_linear_forwards]" : ""
+                    }`}
+                    style={
+                      isActive && !autoPlay
+                        ? { transform: "scaleX(1)" }
+                        : isActive
+                          ? undefined
+                          : { transform: "scaleX(0)" }
+                    }
+                  />
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
     </section>

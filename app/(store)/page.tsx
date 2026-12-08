@@ -2,6 +2,7 @@ import { FeaturedGrid } from "@/components/store/featured-grid";
 import { NewBrandsCarousel } from "@/components/store/new-brands-carousel";
 import { NewProductsSection } from "@/components/store/new-products-section";
 import { CategoryDiscoveryBento } from "@/components/store/category-discovery-bento";
+import { ShopReviews } from "@/components/store/shop-reviews";
 import { ReassuranceStrip } from "@/components/store/reassurance-strip";
 
 export const revalidate = 300;
@@ -14,6 +15,7 @@ export default function StoreHomePage() {
       <CategoryDiscoveryBento />
       <FeaturedGrid />
       <NewProductsSection />
+      <ShopReviews />
     </div>
   );
 }

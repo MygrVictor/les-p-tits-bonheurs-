@@ -48,18 +48,6 @@ const config: Config = {
           "0%": { transform: "translateX(100%)" },
           "100%": { transform: "translateX(0%)" },
         },
-        "brand-in": {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "brand-photo-in": {
-          "0%": { opacity: "0", transform: "scale(1.04)" },
-          "100%": { opacity: "1", transform: "scale(1)" },
-        },
-        "brand-progress": {
-          "0%": { transform: "scaleX(0)" },
-          "100%": { transform: "scaleX(1)" },
-        },
       },
       animation: {
         marquee: "marquee 45s linear infinite",
@@ -67,8 +55,6 @@ const config: Config = {
         "marquee-band-rtl": "marquee-band-rtl 20s linear infinite",
         "slide-in-right":
           "slide-in-right 0.28s cubic-bezier(0.32,0,0.67,0) forwards",
-        "brand-in": "brand-in 0.6s ease-out both",
-        "brand-photo-in": "brand-photo-in 0.9s ease-out both",
       },
     },
   },

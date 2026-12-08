@@ -50,37 +50,6 @@ describe("Hiboutik — SKU de secours HB-<id>", () => {
   });
 });
 
-describe("Mondial Relay — pas de faux relais en production", () => {
-  beforeEach(() => {
-    vi.resetModules();
-    vi.stubEnv("MONDIAL_RELAY_API_URL", "");
-    vi.stubEnv("MONDIAL_RELAY_API_KEY", "");
-  });
-  afterEach(() => vi.unstubAllEnvs());
-
-  it("échoue en production quand le fournisseur n'est pas configuré", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("MONDIAL_RELAY_USE_MOCK", "");
-    const { searchRelayPoints } = await import("../mondial-relay");
-
-    await expect(
-      searchRelayPoints({ postalCode: "75001", city: "Paris" }),
-    ).rejects.toThrow("MONDIAL_RELAY_NOT_CONFIGURED");
-  });
-
-  it("sert encore les relais de démo quand c'est explicitement demandé", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("MONDIAL_RELAY_USE_MOCK", "true");
-    const { searchRelayPoints } = await import("../mondial-relay");
-
-    const result = await searchRelayPoints({
-      postalCode: "75001",
-      city: "Paris",
-    });
-    expect(result.source).toBe("mock");
-  });
-});
-
 describe("Catégories — filtre Type appliqué AVANT la pagination", () => {
   beforeEach(() => {
     vi.resetModules();

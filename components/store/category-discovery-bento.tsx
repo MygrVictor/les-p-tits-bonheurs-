@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { SectionBand } from "@/components/store/section-band";
 import { CategoryBentoTile } from "./category-bento-tile";
 
 /**
@@ -174,7 +175,7 @@ export async function CategoryDiscoveryBento() {
   });
 
   return (
-    <section className="space-y-5">
+    <SectionBand>
       <h2 className="font-serif text-3xl text-ink sm:text-4xl">
         Acheter par catégorie
       </h2>
@@ -190,6 +191,6 @@ export async function CategoryDiscoveryBento() {
           />
         ))}
       </div>
-    </section>
+    </SectionBand>
   );
 }

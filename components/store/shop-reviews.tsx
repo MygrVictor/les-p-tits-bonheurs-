@@ -1,4 +1,5 @@
 import { shopReviews } from "@/lib/shop-reviews";
+import { SectionBand } from "@/components/store/section-band";
 
 function Stars({ value }: Readonly<{ value: number }>) {
   return (
@@ -32,7 +33,7 @@ export function ShopReviews() {
   const shown = reviews.slice(0, 3);
 
   return (
-    <section className="space-y-5">
+    <SectionBand tone="plain">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="font-serif text-3xl text-ink sm:text-4xl">
           Ce que disent nos clientes
@@ -66,6 +67,6 @@ export function ShopReviews() {
           </figure>
         ))}
       </div>
-    </section>
+    </SectionBand>
   );
 }

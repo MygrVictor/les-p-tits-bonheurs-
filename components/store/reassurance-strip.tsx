@@ -35,16 +35,16 @@ export function ReassuranceStrip() {
   return (
     <section
       aria-label="Nos engagements"
-      className="relative ml-[calc(50%-50vw)] mt-12 w-screen lg:mt-16 border-y border-blush-200/70 bg-blush-50 -mb-44 lg:-mb-36"
+      className="relative ml-[calc(50%-50vw)] w-screen bg-ink -mb-44 lg:-mb-36"
     >
       <div className="mx-auto grid max-w-[1440px] gap-8 px-6 py-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-10 lg:px-12 lg:py-16 xl:px-14">
         {ITEMS.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex flex-col gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-primary">
               <Icon size={24} />
             </span>
-            <h3 className="text-base font-semibold text-ink">{title}</h3>
-            <p className="text-sm leading-6 text-neutral-600">{text}</p>
+            <h3 className="text-base font-semibold text-white">{title}</h3>
+            <p className="text-sm leading-6 text-neutral-300">{text}</p>
           </div>
         ))}
       </div>

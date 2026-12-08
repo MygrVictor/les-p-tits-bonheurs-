@@ -13,9 +13,9 @@ function toStringArray(value: unknown): string[] {
 
 export async function NewProductsSection() {
   const dbProducts = await prisma.product.findMany({
-    where: { status: "ACTIVE", isNew: true },
+    where: { status: "ACTIVE", isNew: true, price: { gt: 0 } },
     include: { variants: true },
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ stock: "desc" }, { createdAt: "desc" }],
     take: 12,
   });
 
@@ -53,19 +53,14 @@ export async function NewProductsSection() {
   return (
     <section className="space-y-6">
       <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-            ✦ Dernières arrivées
-          </p>
-          <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
-            Nouveautés
-          </h2>
-        </div>
+        <h2 className="font-serif text-3xl text-ink sm:text-4xl">
+          Dernières arrivées
+        </h2>
         <Link
           href="/nouveautes"
           className="shrink-0 text-sm font-medium text-primary underline-offset-2 hover:underline"
         >
-          Voir tout
+          Tout voir
         </Link>
       </div>
       <div className="px-0">

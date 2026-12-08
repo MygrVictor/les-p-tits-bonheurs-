@@ -62,6 +62,7 @@ export default async function SearchPage({
     query.length >= 2
       ? {
           status: "ACTIVE" as const,
+          price: { gt: 0 },
           OR: [
             { name: { contains: query, mode: "insensitive" as const } },
             {

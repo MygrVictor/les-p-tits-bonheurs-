@@ -133,7 +133,7 @@ export async function getFeaturedStoreProducts(
   limit = 8,
 ): Promise<StorefrontProduct[]> {
   const dbProducts = await prisma.product.findMany({
-    where: { status: "ACTIVE" },
+    where: { status: "ACTIVE", price: { gt: 0 } },
     select: {
       id: true,
       slug: true,
@@ -161,7 +161,7 @@ export async function getFeaturedStoreProducts(
         take: 5,
       },
     },
-    orderBy: [{ isNew: "desc" }, { updatedAt: "desc" }],
+    orderBy: [{ stock: "desc" }, { isNew: "desc" }, { updatedAt: "desc" }],
     take: limit,
   });
 

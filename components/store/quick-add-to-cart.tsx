@@ -26,9 +26,12 @@ type QuickAddProduct = Pick<
 export function QuickAddToCart({
   product,
   compact = false,
+  block = false,
 }: Readonly<{
   product: QuickAddProduct;
   compact?: boolean;
+  /** Bouton pleine largeur, bien visible (cartes produit). */
+  block?: boolean;
 }>) {
   const addItem = useCartStore((s) => s.addItem);
   const [added, setAdded] = useState(false);
@@ -41,6 +44,31 @@ export function QuickAddToCart({
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   };
+
+  if (block) {
+    return (
+      <button
+        type="button"
+        onClick={handleAdd}
+        disabled={outOfStock}
+        className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed ${
+          outOfStock
+            ? "bg-neutral-100 text-neutral-400"
+            : added
+              ? "bg-emerald-600 text-white"
+              : "bg-primary text-white hover:bg-primary-hover"
+        }`}
+        aria-label={
+          outOfStock
+            ? "Produit indisponible"
+            : `Ajouter ${product.name} au panier`
+        }
+      >
+        {added ? <Check size={16} /> : <ShoppingBag size={16} />}
+        {outOfStock ? "Indisponible" : added ? "Ajouté au panier" : "Ajouter au panier"}
+      </button>
+    );
+  }
 
   return (
     <button

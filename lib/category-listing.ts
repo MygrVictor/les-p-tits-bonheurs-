@@ -138,8 +138,12 @@ async function loadCategoryListing(
   const filterConfig = getCategoryFilterConfig(category);
 
   const baseWhere = isColorHub
-    ? { status: "ACTIVE" as const, color: { not: null } }
-    : { categoryId: { in: categoryIds }, status: "ACTIVE" as const };
+    ? { status: "ACTIVE" as const, price: { gt: 0 }, color: { not: null } }
+    : {
+        categoryId: { in: categoryIds },
+        status: "ACTIVE" as const,
+        price: { gt: 0 },
+      };
 
   const brandWhere =
     input.brands.length > 0 ? { brandId: { in: input.brands } } : {};

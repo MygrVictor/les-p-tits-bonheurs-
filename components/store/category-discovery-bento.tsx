@@ -137,7 +137,11 @@ export async function CategoryDiscoveryBento() {
   const products =
     allCategoryIds.length > 0
       ? await prisma.product.findMany({
-          where: { status: "ACTIVE", categoryId: { in: allCategoryIds } },
+          where: {
+            status: "ACTIVE",
+            price: { gt: 0 },
+            categoryId: { in: allCategoryIds },
+          },
           select: { name: true, categoryId: true, images: true },
           orderBy: { createdAt: "desc" },
         })
@@ -171,14 +175,9 @@ export async function CategoryDiscoveryBento() {
 
   return (
     <section className="space-y-5">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-          ✦ Nos univers
-        </p>
-        <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
-          Un aperçu de chaque famille.
-        </h2>
-      </div>
+      <h2 className="font-serif text-3xl text-ink sm:text-4xl">
+        Acheter par catégorie
+      </h2>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {tiles.map((tile) => (

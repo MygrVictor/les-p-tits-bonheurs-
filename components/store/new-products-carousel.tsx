@@ -1,10 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { SafeImage } from "@/components/ui/image";
-import { WishlistButton } from "@/components/store/wishlist-button";
+import { ProductCard } from "@/components/store/product-card";
 import type { Product } from "@/lib/catalog";
 
 export function NewProductsCarousel({
@@ -48,69 +46,14 @@ export function NewProductsCarousel({
         ref={trackRef}
         className="flex gap-4 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {products.map((product) => {
-          const displayedPrice = product.salePrice ?? product.price;
-          const hasDiscount =
-            typeof product.salePrice === "number" &&
-            product.salePrice < product.price;
-
-          return (
-            <article
-              key={product.id}
-              className="group w-[72vw] max-w-[240px] shrink-0 overflow-hidden rounded-2xl border border-neutral-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:w-[240px]"
-            >
-              <Link href={`/produit/${product.id}`} className="block">
-                <div className="relative aspect-square overflow-hidden bg-blush-50">
-                  <SafeImage
-                    src={product.images[0]}
-                    alt={product.name}
-                    width={480}
-                    height={480}
-                    sizes="(max-width: 640px) 72vw, 240px"
-                    loading="lazy"
-                    placeholder="blur"
-                    blurDataURL="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute right-2 top-2">
-                    <WishlistButton
-                      productId={product.id}
-                      size={15}
-                      className="h-7 w-7 rounded-full bg-white/90 shadow-sm backdrop-blur-sm"
-                    />
-                  </div>
-                  <div className="absolute left-2 top-2">
-                    <span className="inline-flex items-center rounded-full bg-blush-500/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur-sm">
-                      Nouveauté
-                    </span>
-                  </div>
-                  {hasDiscount && (
-                    <div className="absolute bottom-2 left-2">
-                      <span className="inline-flex items-center rounded-full bg-rose-500/90 px-2 py-0.5 text-[10px] font-semibold text-white">
-                        Promo
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <div className="space-y-1.5 p-3">
-                  <h3 className="line-clamp-2 min-h-[2.5rem] font-serif text-sm leading-snug text-ink">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-ink">
-                      {displayedPrice} €
-                    </p>
-                    {hasDiscount && (
-                      <p className="text-xs text-neutral-400 line-through">
-                        {product.price} €
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            </article>
-          );
-        })}
+        {products.map((product) => (
+          <div
+            key={product.id}
+            className="w-[60vw] max-w-[260px] shrink-0 sm:w-[260px]"
+          >
+            <ProductCard product={product} />
+          </div>
+        ))}
       </div>
     </div>
   );

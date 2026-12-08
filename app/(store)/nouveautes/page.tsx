@@ -41,6 +41,7 @@ const getNewArrivals = cachedCatalog(
   ) => {
     const productBaseWhere = {
       status: "ACTIVE" as const,
+      price: { gt: 0 },
       isNew: true,
       ...(selectedBrands.length > 0 ? { brandId: { in: selectedBrands } } : {}),
     };

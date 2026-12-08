@@ -50,14 +50,7 @@ export function NewBrandsCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-          ✦ Coups de cœur
-        </p>
-        <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
-          Les marques qu&apos;on aime
-        </h2>
-      </div>
+      <h2 className="sr-only">Les marques de la boutique</h2>
 
       <div className="relative overflow-hidden rounded-[2rem] shadow-soft">
         {/* Toutes les marques sont empilées dans la même case : la hauteur suit la plus grande. */}

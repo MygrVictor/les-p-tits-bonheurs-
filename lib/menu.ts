@@ -1,10 +1,14 @@
 export type MenuLink = {
   label: string;
   href: string;
+  /** Sous-liens (ex. les types d'une sous-catégorie : Doré > Bracelets). */
+  children?: MenuLink[];
 };
 
 export type MenuSection = {
   title: string;
+  /** Lien du titre de la colonne (la catégorie elle-même). */
+  href?: string;
   links: MenuLink[];
 };
 

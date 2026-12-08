@@ -15,9 +15,9 @@ import {
 import { useCartStore, selectCartCount } from "@/lib/cart-store";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { AccountDrawer } from "@/components/store/account-drawer";
-import { storefrontMainMenu } from "@/lib/menu";
+import type { MainMenuItem } from "@/lib/menu";
 
-export function StoreHeader() {
+export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -183,7 +183,7 @@ export function StoreHeader() {
               </button>
             </div>
             <div className="flex-1 space-y-1">
-              {storefrontMainMenu.map((item) => {
+              {menu.map((item) => {
                 const hasChildren = Boolean(item.sections?.length);
                 const isExpanded = expandedCat === item.label;
 
@@ -220,22 +220,38 @@ export function StoreHeader() {
                         <div className="space-y-3">
                           {item.sections?.map((section) => (
                             <div key={`${item.label}-${section.title}`}>
-                              <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-neutral-400">
+                              <Link
+                                href={section.href ?? item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="mb-1.5 block px-2 text-[10px] font-semibold uppercase tracking-widest text-neutral-400"
+                              >
                                 {section.title}
-                              </p>
+                              </Link>
                               <div className="space-y-0.5">
-                                {section.links.map((link, index) => (
-                                  <Link
-                                    key={`${item.label}-${section.title}-${link.label}-${index}`}
-                                    href={link.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-neutral-700 active:bg-blush-100"
-                                  >
-                                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blush-200 text-[10px] font-bold text-blush-700">
-                                      {link.label.charAt(0)}
-                                    </span>
-                                    {link.label}
-                                  </Link>
+                                {section.links.map((link) => (
+                                  <div key={`${section.title}-${link.href}`}>
+                                    <Link
+                                      href={link.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      className={`flex items-center rounded-xl px-3 py-2 text-sm active:bg-blush-100 ${
+                                        link.children?.length
+                                          ? "font-semibold text-ink"
+                                          : "text-neutral-700"
+                                      }`}
+                                    >
+                                      {link.label}
+                                    </Link>
+                                    {link.children?.map((child) => (
+                                      <Link
+                                        key={child.href}
+                                        href={child.href}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="ml-4 flex items-center rounded-xl border-l border-blush-200 px-3 py-1.5 text-sm text-neutral-600 active:bg-blush-100"
+                                      >
+                                        {child.label}
+                                      </Link>
+                                    ))}
+                                  </div>
                                 ))}
                               </div>
                             </div>

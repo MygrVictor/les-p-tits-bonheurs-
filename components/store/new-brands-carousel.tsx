@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/image";
 import { newBrands } from "@/lib/new-brands";
 
@@ -40,8 +40,6 @@ export function NewBrandsCarousel() {
   }, [autoPlay, activeIndex, count]);
 
   if (count === 0) return null;
-
-  const go = (delta: number) => setActiveIndex((i) => (i + delta + count) % count);
 
   return (
     <section
@@ -195,26 +193,10 @@ export function NewBrandsCarousel() {
           })}
         </div>
 
-        {/* Flèches + pastilles */}
+        {/* Pastilles (le défilement est automatique) */}
         {count > 1 && (
-          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2 rounded-full bg-white/70 p-1.5 pr-4 shadow-sm backdrop-blur sm:left-8 lg:bottom-7 lg:left-12">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Marque précédente"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-sm transition hover:bg-blush-100"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Marque suivante"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-sm transition hover:bg-blush-100"
-            >
-              <ChevronRight size={18} />
-            </button>
-            <div className="ml-1 flex items-center gap-1.5">
+          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2 sm:left-8 lg:bottom-7 lg:left-12">
+            <div className="flex items-center gap-1.5">
               {newBrands.map((item, i) => (
                 <button
                   key={item.id}

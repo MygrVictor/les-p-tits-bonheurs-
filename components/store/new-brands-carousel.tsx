@@ -44,7 +44,7 @@ export function NewBrandsCarousel() {
   return (
     <section
       aria-label="Les marques de la boutique"
-      className="space-y-4"
+      className="relative ml-[calc(50%-50vw)] -mt-6 w-screen lg:-mt-10"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -52,7 +52,7 @@ export function NewBrandsCarousel() {
     >
       <h2 className="sr-only">Les marques de la boutique</h2>
 
-      <div className="relative overflow-hidden rounded-[2rem] shadow-soft">
+      <div className="relative overflow-hidden">
         {/* Toutes les marques sont empilées dans la même case : la hauteur suit la plus grande. */}
         <div className="grid">
           {newBrands.map((brand, index) => {
@@ -67,7 +67,7 @@ export function NewBrandsCarousel() {
               <article
                 key={brand.id}
                 aria-hidden={!active}
-                className={`relative col-start-1 row-start-1 grid min-h-[640px] overflow-hidden transition-opacity duration-700 sm:min-h-[560px] lg:min-h-[540px] lg:grid-cols-12 ${
+                className={`relative col-start-1 row-start-1 min-h-[640px] overflow-hidden transition-opacity duration-700 sm:min-h-[560px] lg:min-h-[600px] ${
                   active ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 style={{ backgroundColor: brand.accent ?? "#fdecef" }}
@@ -82,8 +82,9 @@ export function NewBrandsCarousel() {
                   className="pointer-events-none absolute -bottom-32 right-1/3 h-80 w-80 rounded-full bg-white/40 blur-3xl"
                 />
 
+                <div className="relative mx-auto grid h-full min-h-[inherit] max-w-[1440px] lg:grid-cols-12">
                 {/* Texte */}
-                <div className="relative z-10 flex flex-col justify-center gap-5 px-6 pb-4 pt-8 sm:px-10 lg:col-span-6 lg:py-14 lg:pl-14">
+                <div className="relative z-10 flex flex-col justify-center gap-5 px-6 pb-4 pt-8 sm:px-10 lg:col-span-6 lg:px-12 lg:py-14 xl:px-14">
                   <h3
                     className={`font-brand text-5xl font-bold italic leading-[0.95] text-ink transition-all delay-100 duration-700 sm:text-6xl lg:text-7xl ${
                       active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
@@ -94,7 +95,7 @@ export function NewBrandsCarousel() {
 
                   {brand.description && (
                     <p
-                      className={`max-w-md text-sm leading-relaxed text-ink/70 transition-all delay-200 duration-700 sm:text-base ${
+                      className={`max-w-lg text-base leading-relaxed text-ink/70 transition-all delay-200 duration-700 lg:text-lg ${
                         active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
                       }`}
                     >
@@ -171,6 +172,7 @@ export function NewBrandsCarousel() {
                     </div>
                   )}
                 </div>
+                </div>
               </article>
             );
           })}
@@ -178,7 +180,7 @@ export function NewBrandsCarousel() {
 
         {/* Pastilles (le défilement est automatique) */}
         {count > 1 && (
-          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2 sm:left-8 lg:bottom-7 lg:left-12">
+          <div className="absolute inset-x-0 bottom-4 z-20 mx-auto max-w-[1440px] px-6 sm:px-10 lg:bottom-7 lg:px-12 xl:px-14">
             <div className="flex items-center gap-1.5">
               {newBrands.map((item, i) => (
                 <button

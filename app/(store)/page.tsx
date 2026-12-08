@@ -9,13 +9,16 @@ export const revalidate = 300;
 
 export default function StoreHomePage() {
   return (
-    <div className="space-y-10 lg:space-y-14">
-      <NewBrandsCarousel />
+    <>
+      <div className="space-y-10 lg:space-y-14">
+        <NewBrandsCarousel />
+        <CategoryDiscoveryBento />
+        <FeaturedGrid />
+        <NewProductsSection />
+        <ShopReviews />
+      </div>
+      {/* Hors du space-y : sa marge négative doit rester appliquée. */}
       <ReassuranceStrip />
-      <CategoryDiscoveryBento />
-      <FeaturedGrid />
-      <NewProductsSection />
-      <ShopReviews />
-    </div>
+    </>
   );
 }

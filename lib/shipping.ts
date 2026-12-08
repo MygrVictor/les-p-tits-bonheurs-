@@ -14,11 +14,17 @@ type ShippingOption = {
   eta: { minDays: number; maxDays: number };
 };
 
-const MONDIAL_RELAY_OPTIONS: ShippingOption[] = [
+// Livraison à domicile, prix fixe par mode (pas de choix de point relais).
+const FRANCE_OPTIONS: ShippingOption[] = [
   {
-    label: "Mondial Relay — Point Relais",
+    label: "Colissimo — Livraison à domicile",
     amount: 590,
-    eta: { minDays: 3, maxDays: 5 },
+    eta: { minDays: 2, maxDays: 4 },
+  },
+  {
+    label: "Chronopost Express — Livraison à domicile",
+    amount: 1190,
+    eta: { minDays: 1, maxDays: 2 },
   },
 ];
 
@@ -57,7 +63,7 @@ export function getShippingOptionsForCountry(
   cartTotalCents = 0,
 ) {
   void country;
-  const options = MONDIAL_RELAY_OPTIONS;
+  const options = FRANCE_OPTIONS;
 
   const freeShipping =
     FREE_SHIPPING_THRESHOLD_CENTS > 0 &&

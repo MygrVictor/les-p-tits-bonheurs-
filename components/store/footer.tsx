@@ -91,7 +91,7 @@ export function StoreFooter() {
               </p>
               <div className="flex items-start gap-2 text-sm text-neutral-600">
                 <MapPin size={14} className="mt-0.5 shrink-0 text-blush-400" />
-                <span>France — Livraison en 3 à 5 jours ouvrés</span>
+                <span>France — Livraison à domicile en 2 à 4 jours ouvrés</span>
               </div>
               <div className="flex items-start gap-2 text-sm text-neutral-600">
                 <Mail size={14} className="mt-0.5 shrink-0 text-blush-400" />

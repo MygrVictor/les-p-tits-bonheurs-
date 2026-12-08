@@ -106,6 +106,16 @@ export default async function ConfirmationPage({
             </p>
           </div>
         )}
+        {!order.relayPoint && order.delivery && (
+          <div className="rounded-2xl border border-neutral-100 bg-neutral-50 p-4 text-sm text-neutral-600">
+            <p className="font-semibold text-ink">Adresse de livraison</p>
+            {order.delivery.name && <p className="mt-1">{order.delivery.name}</p>}
+            <p>
+              {order.delivery.address}, {order.delivery.postalCode}{" "}
+              {order.delivery.city}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">

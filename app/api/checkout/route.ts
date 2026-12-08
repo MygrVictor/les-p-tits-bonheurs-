@@ -5,7 +5,6 @@ import { getStripeClient } from "@/lib/stripe";
 import { auth } from "@/lib/auth";
 import { encodeCartMetadata, type CheckoutCartItem } from "@/lib/checkout";
 import {
-  ALLOWED_SHIPPING_COUNTRIES,
   getShippingOptionsForCountry,
   isShippingCountry,
 } from "@/lib/shipping";
@@ -30,14 +29,6 @@ const bodySchema = z.object({
   postalCode: z.string().trim().min(1).max(20),
   city: z.string().trim().min(1).max(100),
   shippingCountry: z.string().length(2),
-  relayPoint: z.object({
-    id: z.string().trim().min(1).max(80),
-    name: z.string().trim().min(1).max(160),
-    address: z.string().trim().min(1).max(200),
-    postalCode: z.string().trim().min(1).max(20),
-    city: z.string().trim().min(1).max(100),
-    country: z.string().length(2),
-  }),
 });
 
 function getPublicSiteUrl(request: Request): string {
@@ -75,17 +66,6 @@ export async function POST(request: Request) {
   if (!isShippingCountry(shippingCountry)) {
     return NextResponse.json(
       { error: "Pays de livraison non pris en charge." },
-      { status: 400 },
-    );
-  }
-
-  const relayCountry = parsed.data.relayPoint.country.toUpperCase();
-  if (shippingCountry !== "FR" || relayCountry !== "FR") {
-    return NextResponse.json(
-      {
-        error:
-          "La livraison Mondial Relay est disponible en France uniquement.",
-      },
       { status: 400 },
     );
   }
@@ -179,11 +159,6 @@ export async function POST(request: Request) {
   metadata.shippingAddress = parsed.data.address;
   metadata.shippingPostalCode = parsed.data.postalCode;
   metadata.shippingCity = parsed.data.city;
-  metadata.relayId = parsed.data.relayPoint.id;
-  metadata.relayName = parsed.data.relayPoint.name;
-  metadata.relayAddress = parsed.data.relayPoint.address;
-  metadata.relayPostalCode = parsed.data.relayPoint.postalCode;
-  metadata.relayCity = parsed.data.relayPoint.city;
 
   try {
     const checkoutSession = await stripe.checkout.sessions.create({

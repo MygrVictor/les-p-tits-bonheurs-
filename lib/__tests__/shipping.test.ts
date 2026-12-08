@@ -21,10 +21,13 @@ describe("isShippingCountry", () => {
 });
 
 describe("getShippingOptionsForCountry", () => {
-  it("returns one Mondial Relay option for France", () => {
+  it("returns fixed-price home delivery options for France", () => {
     const opts = getShippingOptionsForCountry("FR");
-    expect(opts).toHaveLength(1);
-    expect(opts[0].shipping_rate_data.display_name).toContain("Mondial Relay");
+    expect(opts).toHaveLength(2);
+    expect(opts[0].shipping_rate_data.display_name).toContain("Colissimo");
+    expect(opts[0].shipping_rate_data.fixed_amount.amount).toBe(590);
+    expect(opts[1].shipping_rate_data.display_name).toContain("Chronopost");
+    expect(opts[1].shipping_rate_data.fixed_amount.amount).toBe(1190);
   });
 
   it("returns options with positive amounts", () => {
@@ -37,9 +40,10 @@ describe("getShippingOptionsForCountry", () => {
     }
   });
 
-  it("offers free Mondial Relay when threshold is reached", () => {
+  it("offers free standard delivery when threshold is reached, express stays paid", () => {
     const opts = getShippingOptionsForCountry("FR", 5000);
     expect(opts[0].shipping_rate_data.fixed_amount.amount).toBe(0);
     expect(opts[0].shipping_rate_data.display_name).toContain("Offerts");
+    expect(opts[1].shipping_rate_data.fixed_amount.amount).toBe(1190);
   });
 });

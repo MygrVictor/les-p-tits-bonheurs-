@@ -107,6 +107,19 @@ export default async function AdminOrdersPage({
                 return payload?.relayPoint ?? null;
               })();
 
+              const delivery = (
+                order.events[0]?.data as
+                  | {
+                      delivery?: {
+                        name?: string;
+                        address?: string;
+                        postalCode?: string;
+                        city?: string;
+                      } | null;
+                    }
+                  | undefined
+              )?.delivery;
+
               return (
                 <tr key={order.id} className="border-t border-neutral-100">
                   <td className="px-4 py-3 font-medium text-ink">
@@ -131,6 +144,18 @@ export default async function AdminOrdersPage({
                           <p>
                             {relayPoint.address}, {relayPoint.postalCode}{" "}
                             {relayPoint.city}
+                          </p>
+                        </div>
+                      )}
+                      {!relayPoint && delivery && (
+                        <div className="rounded-xl bg-neutral-50 px-3 py-2 text-xs text-neutral-600">
+                          <p className="font-semibold text-ink">
+                            Livraison à domicile
+                          </p>
+                          {delivery.name && <p>{delivery.name}</p>}
+                          <p>
+                            {delivery.address}, {delivery.postalCode}{" "}
+                            {delivery.city}
                           </p>
                         </div>
                       )}

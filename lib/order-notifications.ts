@@ -87,6 +87,12 @@ export async function sendOrderConfirmation(params: {
     postalCode: string;
     city: string;
   } | null;
+  delivery?: {
+    name: string;
+    address: string;
+    postalCode: string;
+    city: string;
+  } | null;
 }): Promise<boolean> {
   const orderRef = params.orderId.slice(-6).toUpperCase();
 
@@ -109,7 +115,14 @@ export async function sendOrderConfirmation(params: {
           `${params.relayPoint.name}`,
           `${params.relayPoint.address}, ${params.relayPoint.postalCode} ${params.relayPoint.city}`,
         ]
-      : []),
+      : params.delivery
+        ? [
+            "",
+            "Adresse de livraison :",
+            ...(params.delivery.name ? [params.delivery.name] : []),
+            `${params.delivery.address}, ${params.delivery.postalCode} ${params.delivery.city}`,
+          ]
+        : []),
     "",
     "Nous préparons votre colis avec soin. Vous recevrez un nouvel email dès",
     "qu'il sera expédié, avec le numéro de suivi.",

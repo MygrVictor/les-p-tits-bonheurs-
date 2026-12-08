@@ -35,8 +35,11 @@ export default function CgvPage() {
         <div>
           <h2 className="mb-2 font-serif text-xl text-ink">3. Livraison</h2>
           <p>
-            Les commandes sont expédiées en France sous 3 à 5 jours ouvrés après
-            validation du paiement.
+            Les commandes sont livrées à domicile en France, au tarif fixe de
+            5,90 € (Colissimo, 2 à 4 jours ouvrés) ou 11,90 € (Chronopost
+            Express, 1 à 2 jours ouvrés). La livraison standard est offerte dès
+            50 € d&apos;achats. Le mode de livraison se choisit avant le
+            paiement.
           </p>
         </div>
         <div>

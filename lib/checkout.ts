@@ -38,12 +38,34 @@ export type FinalizedOrder = {
     city: string;
     country: string;
   } | null;
+  /** Adresse de livraison à domicile (absente des anciennes commandes). */
+  delivery: DeliveryAddress | null;
+};
+
+export type DeliveryAddress = {
+  name: string;
+  address: string;
+  postalCode: string;
+  city: string;
 };
 
 export type FinalizeResult =
   | { status: "unpaid" }
   | { status: "invalid" }
   | { status: "ok"; order: FinalizedOrder };
+
+function getDeliveryFromMetadata(
+  metadata: Stripe.Metadata | null | undefined,
+): DeliveryAddress | null {
+  if (!metadata?.shippingAddress) return null;
+
+  return {
+    name: metadata.shippingName ?? "",
+    address: metadata.shippingAddress,
+    postalCode: metadata.shippingPostalCode ?? "",
+    city: metadata.shippingCity ?? "",
+  };
+}
 
 function getRelayPointFromMetadata(
   metadata: Stripe.Metadata | null | undefined,
@@ -141,6 +163,7 @@ export async function finalizeCheckoutSession(
 
   if (existing) {
     const relayPoint = getRelayPointFromMetadata(session.metadata);
+    const delivery = getDeliveryFromMetadata(session.metadata);
     return {
       status: "ok",
       order: {
@@ -155,6 +178,7 @@ export async function finalizeCheckoutSession(
           price: item.price,
         })),
         relayPoint,
+        delivery,
       },
     };
   }
@@ -177,6 +201,7 @@ export async function finalizeCheckoutSession(
     session.metadata?.shippingPostalCode ?? null;
   const metadataShippingCity = session.metadata?.shippingCity ?? null;
   const relayPoint = getRelayPointFromMetadata(session.metadata);
+  const delivery = getDeliveryFromMetadata(session.metadata);
   const shippingAddress = shipping?.address
     ? [
         shipping.address.line1,
@@ -350,6 +375,7 @@ export async function finalizeCheckoutSession(
             sessionId: session.id,
             paymentIntentId: stripeIntentId,
             relayPoint,
+            delivery,
           },
         },
       });
@@ -407,6 +433,7 @@ export async function finalizeCheckoutSession(
           price: item.price,
         })),
         relayPoint,
+        delivery,
       }),
     );
 
@@ -445,6 +472,7 @@ export async function finalizeCheckoutSession(
         price: item.price,
       })),
       relayPoint,
+      delivery,
     },
   };
 }

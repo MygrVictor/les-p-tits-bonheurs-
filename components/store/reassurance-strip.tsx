@@ -1,7 +1,7 @@
 import { Truck, ShieldCheck, Gift, MapPin } from "lucide-react";
 
 const ITEMS = [
-  { icon: Truck, title: "Livraison 3 à 5 jours", text: "En France, à domicile ou en point relais" },
+  { icon: Truck, title: "Livraison 2 à 4 jours", text: "À domicile en France, offerte dès 50 €" },
   { icon: MapPin, title: "Boutique physique", text: "Retrouvez-nous aussi en magasin" },
   { icon: ShieldCheck, title: "Paiement sécurisé", text: "Règlement par carte 100 % sécurisé" },
   { icon: Gift, title: "Sélection soignée", text: "Des créations choisies avec passion" },

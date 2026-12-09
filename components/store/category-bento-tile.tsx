@@ -12,10 +12,6 @@ type Props = {
   images: string[];
   /** Couleur de fond quand la catégorie n'a pas (encore) de photo. */
   color: string;
-  /** Classes de placement dans la grille (colonnes / lignes occupées). */
-  className?: string;
-  /** Grande tuile : titre plus grand. */
-  large?: boolean;
 };
 
 const SLIDE_MS = 4000;
@@ -26,8 +22,6 @@ export function CategoryBentoTile({
   title,
   images,
   color,
-  className = "",
-  large = false,
 }: Props) {
   const [current, setCurrent] = useState(0);
   const total = images.length;
@@ -48,7 +42,7 @@ export function CategoryBentoTile({
     <Link
       href={href}
       style={{ backgroundColor: color }}
-      className={`group relative isolate overflow-hidden rounded-3xl ${className}`}
+      className={`group relative isolate overflow-hidden aspect-square rounded-3xl`}
     >
       {images.map((src, i) => (
         <SafeImage
@@ -59,7 +53,7 @@ export function CategoryBentoTile({
           className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
-          sizes={large ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
+          sizes="(max-width: 1024px) 50vw, 33vw"
         />
       ))}
 
@@ -91,7 +85,7 @@ export function CategoryBentoTile({
           </p>
           <p
             className={`font-serif leading-tight ${
-              large ? "text-3xl sm:text-5xl" : "text-xl sm:text-3xl"
+              "text-xl sm:text-3xl"
             } ${hasImages ? "text-white" : "text-ink"}`}
           >
             {title}

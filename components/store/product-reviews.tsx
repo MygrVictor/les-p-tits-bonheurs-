@@ -97,7 +97,7 @@ export function ProductReviews({ productId }: { productId: string }) {
       : 0;
 
   return (
-    <section className="space-y-6 rounded-3xl bg-white p-8 shadow-soft">
+    <section className="space-y-6 bg-white p-8 border border-neutral-200">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-serif text-2xl text-ink">
           Avis clients
@@ -128,7 +128,7 @@ export function ProductReviews({ productId }: { productId: string }) {
           {reviews.map((review) => (
             <li
               key={review.id}
-              className="rounded-2xl border border-neutral-100 p-4"
+              className="border border-neutral-100 p-4"
             >
               <div className="mb-2 flex items-center justify-between gap-2">
                 <StarRating value={review.rating} />

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { SafeImage } from "@/components/ui/image";
-import { QuickAddToCart } from "@/components/store/quick-add-to-cart";
+import { ProductCard } from "@/components/store/product-card";
 import { CategoryFilters } from "@/components/store/category-filters";
 import type { Product } from "@/lib/catalog";
 import { cachedCatalog } from "@/lib/catalog-cache";
@@ -201,7 +200,7 @@ export default async function NouveautesPage({
       </header>
 
       {products.length === 0 ? (
-        <div className="rounded-3xl bg-white p-10 text-center shadow-soft">
+        <div className="bg-white p-10 text-center border border-neutral-200">
           <p className="text-sm text-neutral-500">
             Aucune nouveauté pour le moment — revenez bientôt !
           </p>
@@ -222,56 +221,9 @@ export default async function NouveautesPage({
           </aside>
 
           <div className="lg:col-span-3 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 xl:grid-cols-4 sm:gap-x-6">
-            {products.map((product) => {
-              const hasSale =
-                typeof product.salePrice === "number" &&
-                product.salePrice < product.price;
-              return (
-                <article
-                  key={product.id}
-                  className="group overflow-hidden rounded-2xl border border-neutral-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <Link href={`/produit/${product.id}`} className="block">
-                    <div className="relative aspect-square overflow-hidden bg-neutral-50">
-                      <SafeImage
-                        src={product.images[0]}
-                        alt={product.name}
-                        fill
-                        className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 22vw"
-                      />
-                      <div className="absolute left-2 top-2">
-                        <span className="inline-flex items-center rounded-full bg-blush-500/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur-sm">
-                          Nouveauté
-                        </span>
-                      </div>
-                    </div>
-                    <div className="space-y-2 p-3 sm:p-4">
-                      <h3 className="line-clamp-2 min-h-[2.75rem] text-sm font-medium text-ink sm:text-base">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm font-semibold text-ink">
-                        {(product.salePrice ?? product.price).toFixed(0)} €
-                        {hasSale && (
-                          <span className="ml-2 text-xs font-normal text-neutral-400 line-through">
-                            {product.price.toFixed(0)} €
-                          </span>
-                        )}
-                      </p>
-                    </div>
-                  </Link>
-                  <div className="flex items-center justify-between border-t border-neutral-100 px-3 py-2.5 sm:px-4 sm:py-3">
-                    <Link
-                      href={`/produit/${product.id}`}
-                      className="text-xs font-medium text-neutral-500 transition hover:text-ink"
-                    >
-                      Voir le produit
-                    </Link>
-                    <QuickAddToCart product={product} compact />
-                  </div>
-                </article>
-              );
-            })}
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         </div>
       )}

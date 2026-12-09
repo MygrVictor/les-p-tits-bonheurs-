@@ -47,7 +47,7 @@ export function ShopReviews() {
         {shown.map((review, index) => (
           <figure
             key={`${review.author}-${index}`}
-            className="flex flex-col gap-3 rounded-2xl border border-neutral-200/70 bg-white p-5 shadow-sm"
+            className="flex flex-col gap-3 border border-neutral-200/70 bg-white p-5 shadow-sm"
           >
             <Stars value={review.rating} />
             <blockquote className="flex-1 text-sm leading-relaxed text-ink/80">

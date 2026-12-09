@@ -248,7 +248,7 @@ export default async function SearchPage({
           Merci de saisir au moins 2 caractères.
         </p>
       ) : query.length >= 2 && dbProducts.length === 0 ? (
-        <div className="rounded-3xl bg-white p-10 text-center shadow-soft">
+        <div className="bg-white p-10 text-center border border-neutral-200">
           <p className="text-sm text-neutral-500">
             Aucun produit ne correspond à votre recherche « {query} ».
           </p>
@@ -269,7 +269,7 @@ export default async function SearchPage({
           </aside>
           <section className="lg:col-span-3 space-y-6">
             {products.length === 0 ? (
-              <div className="rounded-3xl bg-white p-10 text-center shadow-soft">
+              <div className="bg-white p-10 text-center border border-neutral-200">
                 <p className="text-sm text-neutral-500">
                   Aucun produit ne correspond à ces filtres.
                 </p>
@@ -278,7 +278,7 @@ export default async function SearchPage({
               <>
                 <ProductGrid products={products} />
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between gap-4 rounded-3xl bg-white px-5 py-4 shadow-soft">
+                  <div className="flex items-center justify-between gap-4 bg-white px-5 py-4 border border-neutral-200">
                     <p className="text-sm text-neutral-500">
                       Page {page} / {totalPages}
                     </p>

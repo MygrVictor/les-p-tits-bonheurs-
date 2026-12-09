@@ -64,7 +64,7 @@ export function CartDrawer({
               {items.map((item) => (
                 <li
                   key={item.id}
-                  className="flex gap-4 rounded-2xl bg-blush-50 p-3"
+                  className="flex gap-4 bg-blush-50 p-3"
                 >
                   <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
                     {item.productImage ? (

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/image";
 
 type Props = {
@@ -12,6 +11,8 @@ type Props = {
   images: string[];
   /** Couleur de fond quand la catégorie n'a pas (encore) de photo. */
   color: string;
+  /** Rang dans la grille : décale l'apparition au défilement. */
+  index?: number;
 };
 
 const SLIDE_MS = 4000;
@@ -22,7 +23,12 @@ export function CategoryBentoTile({
   title,
   images,
   color,
+  index = 0,
 }: Props) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  // Visible par défaut (rendu serveur, sans JS) ; les tuiles hors écran
+  // sont masquées puis apparaissent quand on arrive dessus.
+  const [revealed, setRevealed] = useState(true);
   const [current, setCurrent] = useState(0);
   const total = images.length;
   const hasImages = total > 0;
@@ -38,11 +44,36 @@ export function CategoryBentoTile({
     return () => clearInterval(timer);
   }, [total]);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setRevealed(false);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <Link
+      ref={ref}
       href={href}
-      style={{ backgroundColor: color }}
-      className={`group relative isolate overflow-hidden aspect-square rounded-3xl`}
+      style={{
+        backgroundColor: color,
+        transitionDelay: revealed ? `${(index % 3) * 90}ms` : "0ms",
+      }}
+      className={`group relative isolate aspect-[4/5] overflow-hidden transition duration-700 ${
+        revealed ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      }`}
     >
       {images.map((src, i) => (
         <SafeImage
@@ -50,7 +81,7 @@ export function CategoryBentoTile({
           src={src}
           alt={i === 0 ? `${family} — ${title}` : ""}
           fill
-          className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
+          className={`object-cover transition-all duration-700 ease-out group-hover:scale-110 ${
             i === current ? "opacity-100" : "opacity-0"
           }`}
           sizes="(max-width: 1024px) 50vw, 33vw"
@@ -71,33 +102,26 @@ export function CategoryBentoTile({
       )}
 
       {hasImages && (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 to-black/45 transition-colors duration-500 group-hover:from-black/60 group-hover:to-black/60" />
       )}
 
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6">
-        <div className="min-w-0">
-          <p
-            className={`text-xs font-medium ${
-              hasImages ? "text-white/80" : "text-ink/60"
-            }`}
-          >
-            {family}
-          </p>
-          <p
-            className={`font-serif leading-tight ${
-              "text-xl sm:text-3xl"
-            } ${hasImages ? "text-white" : "text-ink"}`}
-          >
-            {title}
-          </p>
-        </div>
-        <span
-          aria-hidden
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:bg-primary group-hover:text-white sm:h-11 sm:w-11 ${
-            hasImages ? "bg-white text-ink" : "bg-ink text-white"
-          }`}
-        >
-          <ArrowUpRight size={18} />
+      {/* Cadre fin qui se dessine au survol */}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-3 border opacity-0 transition duration-500 group-hover:inset-4 group-hover:opacity-100 ${
+          "border-white/70"
+        }`}
+      />
+
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-white">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/85">
+          {family}
+        </p>
+        <p className="font-serif text-2xl uppercase leading-tight tracking-[0.08em] sm:text-4xl">
+          {title}
+        </p>
+        <span className="mt-1 border-b border-white/0 pb-0.5 text-xs font-semibold uppercase tracking-[0.2em] opacity-0 transition-all duration-500 group-hover:border-white group-hover:opacity-100">
+          Découvrir
         </span>
       </div>
     </Link>

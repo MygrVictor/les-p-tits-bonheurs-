@@ -1,8 +1,10 @@
+import Link from "next/link";
+
 const TONES = {
   /** Fond de page, pour la première section sous le carrousel. */
   plain: "",
   /** Rose poudré. */
-  blush: "bg-blush-100",
+  blush: "bg-[#f8c4bd]",
   /** Crème chaude. */
   cream: "bg-[#fbf0e3]",
   /** Rose plus soutenu. */
@@ -34,5 +36,33 @@ export function SectionBand({
         {children}
       </div>
     </section>
+  );
+}
+
+/** Titre de section centré, en capitales aérées. */
+export function SectionTitle({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <h2 className="text-center font-serif text-2xl uppercase tracking-[0.12em] text-ink sm:text-3xl">
+      {children}
+    </h2>
+  );
+}
+
+/** Bouton carré noir centré sous une section. */
+export function SectionButton({
+  href,
+  children,
+}: Readonly<{ href: string; children: React.ReactNode }>) {
+  return (
+    <div className="flex justify-center pt-2">
+      <Link
+        href={href}
+        className="bg-ink px-8 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-primary"
+      >
+        {children}
+      </Link>
+    </div>
   );
 }

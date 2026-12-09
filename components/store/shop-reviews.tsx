@@ -1,5 +1,5 @@
 import { shopReviews } from "@/lib/shop-reviews";
-import { SectionBand } from "@/components/store/section-band";
+import { SectionBand, SectionTitle } from "@/components/store/section-band";
 
 function Stars({ value }: Readonly<{ value: number }>) {
   return (
@@ -34,20 +34,14 @@ export function ShopReviews() {
 
   return (
     <SectionBand tone="plain">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2 className="font-serif text-3xl text-ink sm:text-4xl">
-          Ce que disent nos clientes
-        </h2>
-        <p className="flex items-center gap-2 text-sm text-neutral-600">
-          <Stars value={average} />
-          <span className="font-semibold text-ink">
-            {average.toFixed(1).replace(".", ",")} / 5
-          </span>
-          <span>
-            ({reviews.length} avis)
-          </span>
-        </p>
-      </div>
+      <SectionTitle>Ce que disent nos clientes</SectionTitle>
+      <p className="flex items-center justify-center gap-2 text-sm text-neutral-600">
+        <Stars value={average} />
+        <span className="font-semibold text-ink">
+          {average.toFixed(1).replace(".", ",")} / 5
+        </span>
+        <span>({reviews.length} avis)</span>
+      </p>
 
       <div className="grid gap-4 md:grid-cols-3">
         {shown.map((review, index) => (

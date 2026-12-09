@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { NewProductsCarousel } from "@/components/store/new-products-carousel";
-import { SectionBand } from "@/components/store/section-band";
+import { SectionBand, SectionTitle, SectionButton } from "@/components/store/section-band";
 import type { Product } from "@/lib/catalog";
 
 const FALLBACK_IMAGE =
@@ -53,20 +52,11 @@ export async function NewProductsSection() {
 
   return (
     <SectionBand tone="cream">
-      <div className="flex items-end justify-between gap-4">
-        <h2 className="font-serif text-3xl text-ink sm:text-4xl">
-          Dernières arrivées
-        </h2>
-        <Link
-          href="/nouveautes"
-          className="shrink-0 text-sm font-medium text-primary underline-offset-2 hover:underline"
-        >
-          Tout voir
-        </Link>
-      </div>
+      <SectionTitle>Dernières arrivées</SectionTitle>
       <div className="px-0">
         <NewProductsCarousel products={products} />
       </div>
+      <SectionButton href="/nouveautes">Voir tout</SectionButton>
     </SectionBand>
   );
 }

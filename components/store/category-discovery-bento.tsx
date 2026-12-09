@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { SectionBand } from "@/components/store/section-band";
+import { SectionBand, SectionTitle } from "@/components/store/section-band";
 import { CategoryBentoTile } from "./category-bento-tile";
 
 /**
@@ -50,7 +50,7 @@ const HIGHLIGHTS: Highlight[] = [
     categorySlug: "bijouterie",
     slugSuffix: "-bracelets",
     fallbackImages: ["/zag-bijoux.jpg", "/images-1.jpg"],
-    color: "#f7e3d6",
+    color: "#c8553d",
   },
   {
     key: "perlerie",
@@ -59,7 +59,7 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/perlerie-perles",
     categorySlug: "perlerie-perles",
     fallbackImages: ["/perlerie.jpg"],
-    color: "#fbdde4",
+    color: "#e98f86",
   },
   {
     key: "jeux-diy",
@@ -68,7 +68,7 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/jeux-diy-puzzles",
     categorySlug: "jeux-diy-puzzles",
     fallbackImages: [],
-    color: "#e4ecf8",
+    color: "#3f6f8f",
   },
   {
     key: "lifestyle",
@@ -77,7 +77,7 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/lifestyle-maroquinerie",
     categorySlug: "lifestyle-maroquinerie",
     fallbackImages: [],
-    color: "#e5efdf",
+    color: "#5f7f5a",
   },
   {
     key: "decoration-maison",
@@ -86,7 +86,7 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/decoration-maison-murale",
     categorySlug: "decoration-maison-murale",
     fallbackImages: [],
-    color: "#ece5f4",
+    color: "#7b5ea7",
   },
   {
     key: "papeterie",
@@ -95,7 +95,7 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/papeterie",
     categorySlug: "papeterie",
     fallbackImages: [],
-    color: "#fbefd2",
+    color: "#d9a62e",
   },
 ];
 
@@ -184,13 +184,11 @@ export async function CategoryDiscoveryBento() {
 
   return (
     <SectionBand>
-      <h2 className="font-serif text-3xl text-ink sm:text-4xl">
-        Acheter par catégorie
-      </h2>
+      <SectionTitle>Acheter par catégorie</SectionTitle>
 
       {/* Toutes les tuiles ont la même taille (carrées) : les photos produit ne sont pas rognées. */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        {tiles.map((tile) => (
+        {tiles.map((tile, index) => (
           <CategoryBentoTile
             key={tile.key}
             href={tile.href}
@@ -198,6 +196,7 @@ export async function CategoryDiscoveryBento() {
             title={tile.title}
             images={tile.images}
             color={tile.color}
+            index={index}
           />
         ))}
       </div>

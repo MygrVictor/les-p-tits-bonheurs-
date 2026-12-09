@@ -16,7 +16,7 @@ export default function CgvPage() {
         </h1>
       </header>
 
-      <div className="space-y-6 rounded-3xl bg-white p-8 shadow-soft text-sm leading-7 text-neutral-700">
+      <div className="space-y-6 bg-white p-8 border border-neutral-200 text-sm leading-7 text-neutral-700">
         <div>
           <h2 className="mb-2 font-serif text-xl text-ink">1. Commandes</h2>
           <p>

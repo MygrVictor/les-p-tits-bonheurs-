@@ -24,7 +24,7 @@ export default function ContactPage() {
 
       <div className="mx-auto grid max-w-4xl gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-8">
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-6 shadow-soft">
+          <div className="flex items-start gap-3 bg-white p-6 border border-neutral-200">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-100">
               <Mail size={16} className="text-blush-600" />
             </span>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-6 shadow-soft">
+          <div className="flex items-start gap-3 bg-white p-6 border border-neutral-200">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-100">
               <MapPin size={16} className="text-blush-600" />
             </span>
@@ -49,7 +49,7 @@ export default function ContactPage() {
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-6 shadow-soft">
+          <div className="flex items-start gap-3 bg-white p-6 border border-neutral-200">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-100">
               <Instagram size={16} className="text-blush-600" />
             </span>

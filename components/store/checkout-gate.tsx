@@ -13,7 +13,7 @@ export function CheckoutGate({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-soft">
+      <div className="border border-neutral-100 bg-white p-6 border border-neutral-200">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
           Avant de continuer
         </p>

@@ -20,7 +20,7 @@ export default function CartPage() {
     return (
       <section className="space-y-6">
         <h1 className="font-serif text-4xl text-ink">Panier</h1>
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-16 text-center shadow-soft">
+        <div className="flex flex-col items-center gap-4 bg-white p-16 text-center border border-neutral-200">
           <ShoppingBag size={48} className="text-neutral-200" />
           <p className="text-sm text-neutral-500">Votre panier est vide.</p>
           <Link
@@ -48,9 +48,9 @@ export default function CartPage() {
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex gap-4 rounded-3xl bg-white p-4 shadow-soft sm:p-5"
+              className="flex gap-4 bg-white p-4 border border-neutral-200 sm:p-5"
             >
-              <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-blush-50 sm:h-28 sm:w-24">
+              <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-blush-50 sm:h-28 sm:w-24">
                 {item.productImage ? (
                   <SafeImage
                     src={item.productImage}
@@ -110,7 +110,7 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <div className="h-fit space-y-4 rounded-3xl bg-white p-6 shadow-soft">
+        <div className="h-fit space-y-4 bg-white p-6 border border-neutral-200">
           <h2 className="font-serif text-xl text-ink">Résumé</h2>
           <div className="flex items-center justify-between text-sm">
             <span className="text-neutral-600">Sous-total</span>

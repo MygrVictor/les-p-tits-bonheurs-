@@ -109,7 +109,7 @@ export default async function ComptePage({
           </div>
 
           {orders.length === 0 ? (
-            <div className="flex flex-col items-center gap-4 rounded-3xl border border-neutral-100 bg-white py-16 text-center shadow-soft">
+            <div className="flex flex-col items-center gap-4 border border-neutral-100 bg-white py-16 text-center border border-neutral-200">
               <ShoppingBag size={36} className="text-neutral-300" />
               <p className="text-sm text-neutral-500">
                 Vous n&apos;avez pas encore de commande.
@@ -126,7 +126,7 @@ export default async function ComptePage({
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-soft"
+                  className="border border-neutral-100 bg-white p-6 border border-neutral-200"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -178,7 +178,7 @@ export default async function ComptePage({
                     </ul>
                   )}
                   {order.trackingNumber && (
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-blush-50/60 px-4 py-3 text-xs text-neutral-600">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 bg-blush-50/60 px-4 py-3 text-xs text-neutral-600">
                       <span className="flex items-center gap-2">
                         <Truck size={14} className="shrink-0 text-primary" />
                         {getCarrier(order.carrier)?.label ??

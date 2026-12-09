@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <section className="mx-auto max-w-md space-y-6 rounded-3xl bg-white p-8 shadow-soft">
+    <section className="mx-auto max-w-md space-y-6 bg-white p-8 border border-neutral-200">
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
           ✦ Compte client
@@ -55,16 +55,16 @@ export default function ForgotPasswordPage() {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="votre@email.fr"
           required
-          className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
 
         {error && (
-          <p className="rounded-xl bg-rose-50 px-4 py-2 text-sm text-rose-600">
+          <p className="bg-rose-50 px-4 py-2 text-sm text-rose-600">
             {error}
           </p>
         )}
         {message && (
-          <p className="rounded-xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+          <p className="bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
             {message}
           </p>
         )}

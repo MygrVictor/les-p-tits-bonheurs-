@@ -12,7 +12,7 @@ type AccountProfileFormProps = {
 };
 
 const inputCls =
-  "w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "w-full border border-neutral-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export function AccountProfileForm({
   initialName,
@@ -64,8 +64,8 @@ export function AccountProfileForm({
     <div
       className={
         compact
-          ? "space-y-5 rounded-2xl border border-neutral-100 bg-white p-5 shadow-soft"
-          : "space-y-6 rounded-3xl border border-neutral-100 bg-white p-8 shadow-soft"
+          ? "space-y-5 border border-neutral-100 bg-white p-5 border border-neutral-200"
+          : "space-y-6 border border-neutral-100 bg-white p-8 border border-neutral-200"
       }
     >
       <div className="flex items-center gap-4">
@@ -152,12 +152,12 @@ export function AccountProfileForm({
         </div>
 
         {saveError && (
-          <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-600">
+          <p className="bg-rose-50 px-4 py-3 text-sm text-rose-600">
             {saveError}
           </p>
         )}
         {saveMsg && (
-          <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <p className="bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
             {saveMsg}
           </p>
         )}

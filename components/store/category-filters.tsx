@@ -146,7 +146,7 @@ export function CategoryFilters({
   );
 
   const filterPanel = (
-    <div className="space-y-5 rounded-2xl border border-neutral-100 bg-white p-5 shadow-soft lg:sticky lg:top-20">
+    <div className="space-y-5 border border-neutral-100 bg-white p-5 border border-neutral-200 lg:sticky lg:top-20">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
           Filtrer
@@ -263,7 +263,7 @@ export function CategoryFilters({
       )}
 
       {hasPriceBounds && (
-        <div className="space-y-3 rounded-2xl bg-amber-50/60 p-4">
+        <div className="space-y-3 bg-amber-50/60 p-4">
           <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
             Prix
           </p>
@@ -277,7 +277,7 @@ export function CategoryFilters({
               />
             ))}
 
-            <div className="rounded-xl border border-neutral-200 bg-white px-3 py-3">
+            <div className="border border-neutral-200 bg-white px-3 py-3">
               <p className="text-xs font-semibold text-neutral-600">
                 Du plus petit au plus grand
               </p>
@@ -368,7 +368,7 @@ export function CategoryFilters({
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-ink shadow-soft"
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-ink border border-neutral-200"
         >
           <SlidersHorizontal size={16} />
           Filtres

@@ -160,10 +160,10 @@ export function AuthPage({ defaultTab = "login" }: { defaultTab?: Tab }) {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "w-full border border-neutral-200 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   return (
-    <div className="grid min-h-[72vh] overflow-hidden rounded-3xl border border-neutral-100 shadow-sm lg:grid-cols-2">
+    <div className="grid min-h-[72vh] overflow-hidden border border-neutral-100 shadow-sm lg:grid-cols-2">
       {/* ── GAUCHE : formulaire ── */}
       <div className="flex flex-col justify-center px-8 py-14 sm:px-12">
         {/* Retour boutique */}
@@ -191,11 +191,11 @@ export function AuthPage({ defaultTab = "login" }: { defaultTab?: Tab }) {
         </div>
 
         {/* Onglets */}
-        <div className="mb-6 flex rounded-2xl bg-neutral-100 p-1 text-sm font-semibold">
+        <div className="mb-6 flex bg-neutral-100 p-1 text-sm font-semibold">
           <Link
             href="/compte?tab=login"
             className={
-              "flex-1 rounded-xl py-2.5 text-center transition " +
+              "flex-1 py-2.5 text-center transition " +
               (tab === "login"
                 ? "bg-white text-ink shadow-sm"
                 : "text-neutral-500 hover:text-ink")
@@ -206,7 +206,7 @@ export function AuthPage({ defaultTab = "login" }: { defaultTab?: Tab }) {
           <Link
             href="/compte?tab=register"
             className={
-              "flex-1 rounded-xl py-2.5 text-center transition " +
+              "flex-1 py-2.5 text-center transition " +
               (tab === "register"
                 ? "bg-white text-ink shadow-sm"
                 : "text-neutral-500 hover:text-ink")
@@ -218,13 +218,13 @@ export function AuthPage({ defaultTab = "login" }: { defaultTab?: Tab }) {
 
         {/* Message d'erreur */}
         {error && (
-          <div className="mb-5 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-600">
+          <div className="mb-5 bg-rose-50 px-4 py-3 text-sm text-rose-600">
             {error}
           </div>
         )}
 
         {info && (
-          <div className="mb-5 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+          <div className="mb-5 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
             {info}
           </div>
         )}
@@ -418,7 +418,7 @@ export function AuthPage({ defaultTab = "login" }: { defaultTab?: Tab }) {
             Bijoux, mode, déco — chaque pièce est choisie avec soin et passion
             par Pauline.
           </p>
-          <blockquote className="rounded-xl border border-primary/20 bg-white/70 px-5 py-4 text-left">
+          <blockquote className="border border-primary/20 bg-white/70 px-5 py-4 text-left">
             <p className="text-xs italic text-neutral-400">
               &laquo;&nbsp;C&apos;est véritablement utile puisque c&apos;est
               joli.&nbsp;&raquo;

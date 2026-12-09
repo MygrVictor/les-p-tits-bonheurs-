@@ -291,13 +291,13 @@ export default async function CategoryPage({
                     {page > 1 ? (
                       <Link
                         href={buildPageHref(page - 1)}
-                        className="flex items-center gap-1 rounded-xl border border-neutral-200 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
+                        className="flex items-center gap-1 border border-neutral-200 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
                       >
                         <ChevronLeft size={15} />
                         Précédente
                       </Link>
                     ) : (
-                      <span className="flex items-center gap-1 rounded-xl border border-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-300">
+                      <span className="flex items-center gap-1 border border-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-300">
                         <ChevronLeft size={15} />
                         Précédente
                       </span>
@@ -305,13 +305,13 @@ export default async function CategoryPage({
                     {page < totalPages ? (
                       <Link
                         href={buildPageHref(page + 1)}
-                        className="flex items-center gap-1 rounded-xl border border-neutral-200 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
+                        className="flex items-center gap-1 border border-neutral-200 px-3 py-1.5 text-sm font-medium hover:bg-neutral-50"
                       >
                         Suivante
                         <ChevronRight size={15} />
                       </Link>
                     ) : (
-                      <span className="flex items-center gap-1 rounded-xl border border-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-300">
+                      <span className="flex items-center gap-1 border border-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-300">
                         Suivante
                         <ChevronRight size={15} />
                       </span>

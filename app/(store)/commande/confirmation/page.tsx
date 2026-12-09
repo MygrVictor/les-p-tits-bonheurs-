@@ -14,7 +14,7 @@ export default async function ConfirmationPage({
   if (result.status === "invalid") {
     return (
       <section className="mx-auto max-w-xl space-y-6 text-center">
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-12 shadow-soft">
+        <div className="flex flex-col items-center gap-4 bg-white p-12 border border-neutral-200">
           <XCircle size={44} className="text-rose-400" />
           <h1 className="font-serif text-3xl text-ink">Commande introuvable</h1>
           <p className="text-sm text-neutral-500">
@@ -35,7 +35,7 @@ export default async function ConfirmationPage({
   if (result.status === "unpaid") {
     return (
       <section className="mx-auto max-w-xl space-y-6 text-center">
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-12 shadow-soft">
+        <div className="flex flex-col items-center gap-4 bg-white p-12 border border-neutral-200">
           <PackageSearch size={44} className="text-amber-400" />
           <h1 className="font-serif text-3xl text-ink">Paiement en attente</h1>
           <p className="text-sm text-neutral-500">
@@ -58,7 +58,7 @@ export default async function ConfirmationPage({
   return (
     <section className="mx-auto max-w-xl space-y-6">
       <ClearCartOnMount />
-      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-10 text-center shadow-soft">
+      <div className="flex flex-col items-center gap-4 bg-white p-10 text-center border border-neutral-200">
         <CheckCircle2 size={48} className="text-green-500" />
         <h1 className="font-serif text-4xl text-ink">Commande confirmée</h1>
         <p className="text-neutral-600">
@@ -75,7 +75,7 @@ export default async function ConfirmationPage({
         </p>
       </div>
 
-      <div className="space-y-3 rounded-3xl bg-white p-6 shadow-soft">
+      <div className="space-y-3 bg-white p-6 border border-neutral-200">
         <h2 className="font-serif text-xl text-ink">Récapitulatif</h2>
         <ul className="space-y-2">
           {order.items.map((item, index) => (
@@ -97,7 +97,7 @@ export default async function ConfirmationPage({
           <span>{(order.total / 100).toFixed(2)} €</span>
         </div>
         {order.relayPoint && (
-          <div className="rounded-2xl border border-neutral-100 bg-neutral-50 p-4 text-sm text-neutral-600">
+          <div className="border border-neutral-100 bg-neutral-50 p-4 text-sm text-neutral-600">
             <p className="font-semibold text-ink">Point relais choisi</p>
             <p className="mt-1">{order.relayPoint.name}</p>
             <p>
@@ -107,7 +107,7 @@ export default async function ConfirmationPage({
           </div>
         )}
         {!order.relayPoint && order.delivery && (
-          <div className="rounded-2xl border border-neutral-100 bg-neutral-50 p-4 text-sm text-neutral-600">
+          <div className="border border-neutral-100 bg-neutral-50 p-4 text-sm text-neutral-600">
             <p className="font-semibold text-ink">Adresse de livraison</p>
             {order.delivery.name && <p className="mt-1">{order.delivery.name}</p>}
             <p>

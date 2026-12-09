@@ -14,7 +14,7 @@ export default function MentionsLegalesPage() {
         <h1 className="font-serif text-4xl text-ink">Mentions légales</h1>
       </header>
 
-      <div className="space-y-6 rounded-3xl bg-white p-8 shadow-soft text-sm leading-7 text-neutral-700">
+      <div className="space-y-6 bg-white p-8 border border-neutral-200 text-sm leading-7 text-neutral-700">
         <div>
           <h2 className="mb-2 font-serif text-xl text-ink">Éditeur du site</h2>
           <p>

@@ -271,7 +271,7 @@ export default async function ProductPage({
           )}
 
           {display.specs.length > 0 && (
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-2xl bg-blush-50/60 p-5 text-sm">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 bg-blush-50/60 p-5 text-sm">
               <div>
                 <dt className="text-xs uppercase tracking-wider text-neutral-500">
                   Marque

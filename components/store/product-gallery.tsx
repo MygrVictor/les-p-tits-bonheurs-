@@ -13,7 +13,7 @@ export function ProductGallery({
 
   if (!current) {
     return (
-      <div className="flex aspect-[4/5] items-center justify-center rounded-3xl bg-blush-50 text-sm text-neutral-400">
+      <div className="flex aspect-[4/5] items-center justify-center bg-blush-50 text-sm text-neutral-400">
         Photo à venir
       </div>
     );
@@ -21,7 +21,7 @@ export function ProductGallery({
 
   return (
     <div className="space-y-3 lg:sticky lg:top-28">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-blush-50 shadow-soft">
+      <div className="relative aspect-[4/5] overflow-hidden bg-blush-50 border border-neutral-200">
         <SafeImage
           key={current}
           src={current}
@@ -41,7 +41,7 @@ export function ProductGallery({
                 onClick={() => setActive(index)}
                 aria-label={`Voir la photo ${index + 1}`}
                 aria-current={index === active}
-                className={`relative block h-20 w-16 overflow-hidden rounded-xl border-2 transition ${
+                className={`relative block h-20 w-16 overflow-hidden border-2 transition ${
                   index === active
                     ? "border-ink"
                     : "border-transparent opacity-70 hover:opacity-100"

@@ -12,7 +12,7 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
 
   const inputClass =
-    "w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "w-full border border-neutral-200 px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -50,7 +50,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-white p-10 text-center shadow-soft">
+      <div className="flex flex-col items-center justify-center gap-3 bg-white p-10 text-center border border-neutral-200">
         <CheckCircle2 size={40} className="text-green-500" />
         <p className="font-serif text-xl text-ink">Message envoyé !</p>
         <p className="text-sm text-neutral-500">
@@ -70,7 +70,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-3xl bg-white p-6 shadow-soft sm:p-8"
+      className="space-y-4 bg-white p-6 border border-neutral-200 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
@@ -111,7 +111,7 @@ export function ContactForm() {
       </div>
 
       {error && (
-        <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
+        <p className="bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
           {error}
         </p>
       )}

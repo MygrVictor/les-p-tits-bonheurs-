@@ -130,18 +130,18 @@ export function AuthTabs({
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "w-full border border-neutral-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   return (
     <div className="space-y-5">
       {/* Tabs */}
-      <div className="flex rounded-2xl bg-neutral-100 p-1">
+      <div className="flex bg-neutral-100 p-1">
         {(["login", "register"] as Tab[]).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => switchTab(t)}
-            className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition ${
+            className={`flex-1 py-2.5 text-sm font-semibold transition ${
               tab === t
                 ? "bg-white text-ink shadow-sm"
                 : "text-neutral-500 hover:text-ink"
@@ -216,12 +216,12 @@ export function AuthTabs({
         )}
 
         {error && (
-          <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
+          <p className="bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
             {error}
           </p>
         )}
         {success && (
-          <p className="rounded-xl bg-green-50 px-4 py-2.5 text-sm text-green-700">
+          <p className="bg-green-50 px-4 py-2.5 text-sm text-green-700">
             {success}
           </p>
         )}

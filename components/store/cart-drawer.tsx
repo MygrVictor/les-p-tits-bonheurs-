@@ -66,7 +66,7 @@ export function CartDrawer({
                   key={item.id}
                   className="flex gap-4 bg-blush-50 p-3"
                 >
-                  <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
+                  <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-white">
                     {item.productImage ? (
                       <SafeImage
                         src={item.productImage}
@@ -138,7 +138,7 @@ export function CartDrawer({
                 const remaining = thresholdEuros - cartTotal;
                 if (remaining <= 0) {
                   return (
-                    <div className="flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 text-xs font-medium text-green-700">
+                    <div className="flex items-center gap-2 bg-green-50 px-3 py-2 text-xs font-medium text-green-700">
                       🎁 Frais de port offerts !
                     </div>
                   );

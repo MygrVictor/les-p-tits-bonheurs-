@@ -23,7 +23,7 @@ export function FilterPierres() {
             <button
               key={stone.id}
               onClick={() => setActive(active === stone.id ? null : stone.id)}
-              className={`group flex shrink-0 flex-col items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-soft transition duration-200 active:scale-95 hover:-translate-y-0.5 ${
+              className={`group flex shrink-0 flex-col items-center gap-2 bg-white px-4 py-3 border border-neutral-200 transition duration-200 active:scale-95 hover:-translate-y-0.5 ${
                 active === stone.id
                   ? "ring-2 ring-blush-400 ring-offset-2"
                   : ""

@@ -160,19 +160,19 @@ function CheckoutForm({ isGuest }: Readonly<{ isGuest: boolean }>) {
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-neutral-200 px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
+    "w-full border border-neutral-200 px-4 py-3 text-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {isGuest && (
-        <p className="rounded-2xl bg-neutral-50 px-4 py-3 text-sm text-neutral-500">
+        <p className="bg-neutral-50 px-4 py-3 text-sm text-neutral-500">
           Vous commandez en tant qu&apos;invité. Créez un compte après votre
           commande pour suivre vos livraisons.
         </p>
       )}
 
       {/* Récapitulatif */}
-      <section className="space-y-3 rounded-2xl border border-neutral-100 bg-blush-50/60 p-4">
+      <section className="space-y-3 border border-neutral-100 bg-blush-50/60 p-4">
         <p className="text-sm font-semibold text-ink">
           {itemCount} article{itemCount > 1 ? "s" : ""} — {cartTotal.toFixed(2)}{" "}
           €
@@ -288,7 +288,7 @@ function CheckoutForm({ isGuest }: Readonly<{ isGuest: boolean }>) {
           <label className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
             Zone de livraison
           </label>
-          <div className="rounded-2xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700">
+          <div className="border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700">
             France métropolitaine — livraison à domicile (mode et tarif choisis sur la page de paiement)
           </div>
         </div>
@@ -300,7 +300,7 @@ function CheckoutForm({ isGuest }: Readonly<{ isGuest: boolean }>) {
           <CreditCard size={18} className="text-primary" />
           <h2 className="font-serif text-xl text-ink">Paiement</h2>
         </div>
-        <div className="rounded-3xl border border-neutral-100 bg-neutral-50 p-6 text-center text-sm text-neutral-500">
+        <div className="border border-neutral-100 bg-neutral-50 p-6 text-center text-sm text-neutral-500">
           Vous allez être redirigé vers Stripe Checkout (mode test).
           <br />
           Carte de test : 4242 4242 4242 4242 — date future — CVC 123.
@@ -308,7 +308,7 @@ function CheckoutForm({ isGuest }: Readonly<{ isGuest: boolean }>) {
       </section>
 
       {error && (
-        <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
+        <p className="bg-rose-50 px-4 py-2.5 text-sm text-rose-600">
           {error}
         </p>
       )}
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
     return (
       <section className="mx-auto max-w-xl space-y-6 text-center">
         <h1 className="font-serif text-4xl text-ink">Finaliser mon achat</h1>
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-12 shadow-soft">
+        <div className="flex flex-col items-center gap-4 bg-white p-12 border border-neutral-200">
           <ShoppingBag size={40} className="text-neutral-200" />
           <p className="text-sm text-neutral-500">Votre panier est vide.</p>
           <Link

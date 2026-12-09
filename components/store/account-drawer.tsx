@@ -145,7 +145,7 @@ export function AccountDrawer({
                   />
                 </div>
               ) : orders.length === 0 ? (
-                <div className="flex flex-col items-center gap-4 rounded-2xl border border-neutral-100 py-12 text-center">
+                <div className="flex flex-col items-center gap-4 border border-neutral-100 py-12 text-center">
                   <ShoppingBag size={36} className="text-neutral-200" />
                   <p className="text-sm text-neutral-400">
                     Aucune commande pour l&apos;instant.
@@ -163,7 +163,7 @@ export function AccountDrawer({
                   {orders.map((order) => (
                     <div
                       key={order.id}
-                      className="rounded-2xl border border-neutral-100 p-4"
+                      className="border border-neutral-100 p-4"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">

@@ -188,7 +188,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                 const isExpanded = expandedCat === item.label;
 
                 return (
-                  <div key={item.label} className="overflow-hidden rounded-2xl">
+                  <div key={item.label} className="overflow-hidden">
                     {/* Category row */}
                     <div className="flex items-center">
                       <Link
@@ -233,7 +233,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                                     <Link
                                       href={link.href}
                                       onClick={() => setMobileOpen(false)}
-                                      className={`flex items-center rounded-xl px-3 py-2 text-sm active:bg-blush-100 ${
+                                      className={`flex items-center px-3 py-2 text-sm active:bg-blush-100 ${
                                         link.children?.length
                                           ? "font-semibold text-ink"
                                           : "text-neutral-700"
@@ -246,7 +246,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                                         key={child.href}
                                         href={child.href}
                                         onClick={() => setMobileOpen(false)}
-                                        className="ml-4 flex items-center rounded-xl border-l border-blush-200 px-3 py-1.5 text-sm text-neutral-600 active:bg-blush-100"
+                                        className="ml-4 flex items-center border-l border-blush-200 px-3 py-1.5 text-sm text-neutral-600 active:bg-blush-100"
                                       >
                                         {child.label}
                                       </Link>
@@ -261,7 +261,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                         <Link
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
-                          className="mt-2 block rounded-xl px-3 py-2 text-xs font-semibold text-blush-600 active:bg-blush-100"
+                          className="mt-2 block px-3 py-2 text-xs font-semibold text-blush-600 active:bg-blush-100"
                         >
                           Voir tout → {item.label}
                         </Link>
@@ -275,14 +275,14 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
               <Link
                 href="/compte"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-ink hover:bg-blush-50"
+                className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-ink hover:bg-blush-50"
               >
                 <UserRound size={16} /> Mon compte
               </Link>
               <Link
                 href="/panier"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-ink hover:bg-blush-50"
+                className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-ink hover:bg-blush-50"
               >
                 <ShoppingBag size={16} /> Panier
               </Link>

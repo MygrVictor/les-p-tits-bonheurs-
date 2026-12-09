@@ -174,16 +174,16 @@ export function ProductReviews({ productId }: { productId: string }) {
               onChange={(e) => setComment(e.target.value)}
               rows={3}
               placeholder="Partagez votre expérience avec ce produit…"
-              className="w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="w-full border border-neutral-200 px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
           {error && (
-            <p className="rounded-xl bg-rose-50 px-4 py-2 text-sm text-rose-600">
+            <p className="bg-rose-50 px-4 py-2 text-sm text-rose-600">
               {error}
             </p>
           )}
           {message && (
-            <p className="rounded-xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+            <p className="bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
               {message}
             </p>
           )}

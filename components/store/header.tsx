@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCartStore, selectCartCount } from "@/lib/cart-store";
 import { CartDrawer } from "@/components/store/cart-drawer";
+import { CategoryPills } from "@/components/store/category-pills";
 import { AccountDrawer } from "@/components/store/account-drawer";
 import type { MainMenuItem } from "@/lib/menu";
 
@@ -49,67 +50,44 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-primary shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          {/* Hamburger — mobile uniquement */}
-          <button
-            className="rounded-full bg-white/25 p-2.5 text-white shadow-sm hover:bg-white/35 transition lg:hidden"
-            aria-label="Ouvrir le menu"
-            onClick={() => setMobileOpen(true)}
-          >
-            <Menu size={20} />
-          </button>
-
-          {/* Logo compact — mobile */}
-          <Link
-            href="/"
-            className="truncate font-brand text-base font-bold text-white lg:hidden"
-          >
-            Les P&apos;tits Bonheurs
-          </Link>
-
-          {/* Barre de recherche — gauche, desktop */}
-          <div className="hidden lg:block lg:w-64 xl:w-80">
-            <div className="relative">
-              <Search
-                size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
-              />
-              <input
-                aria-label="Rechercher"
-                value={query}
-                onChange={(e) => handleSearch(e.target.value)}
-                placeholder="Rechercher…"
-                className="w-full rounded-full border border-white/60 bg-white py-2 pl-9 pr-4 text-sm outline-none placeholder:text-neutral-400 focus:ring-2 focus:ring-white/80"
-              />
+      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8 lg:py-5 xl:px-10">
+          {/* Gauche : menu (mobile) / recherche (ordinateur) */}
+          <div className="flex items-center">
+            <button
+              className="-ml-2 p-2 text-ink transition hover:text-primary lg:hidden"
+              aria-label="Ouvrir le menu"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu size={24} />
+            </button>
+            <div className="hidden lg:block lg:w-64 xl:w-72">
+              <div className="relative">
+                <Search
+                  size={16}
+                  className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-ink"
+                />
+                <input
+                  aria-label="Rechercher"
+                  value={query}
+                  onChange={(e) => handleSearch(e.target.value)}
+                  placeholder="Rechercher"
+                  className="w-full border-b border-neutral-300 bg-transparent py-1.5 pl-7 pr-2 text-sm text-ink outline-none transition placeholder:text-neutral-500 focus:border-ink"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Spacer */}
-          <div className="flex-1" />
-
-          {/* Logo texte — droite, desktop */}
+          {/* Centre : logo */}
           <Link
             href="/"
-            className="hidden shrink-0 font-brand text-lg font-bold text-white lg:block xl:text-xl"
+            className="text-center font-brand text-xl font-bold italic leading-none text-ink transition hover:text-primary sm:text-2xl lg:text-4xl"
           >
             Les P&apos;tits Bonheurs
           </Link>
 
-          {/* Panier + compte */}
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setCartOpen(true)}
-              className="relative rounded-full bg-white/25 p-2.5 text-white shadow-sm hover:bg-white/35 transition"
-              aria-label="Panier"
-            >
-              <ShoppingBag size={20} />
-              {count > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-bold text-primary">
-                  {count > 9 ? "9+" : count}
-                </span>
-              )}
-            </button>
+          {/* Droite : compte + panier */}
+          <div className="flex items-center justify-end gap-1 sm:gap-3">
             {session?.user ? (
               <>
                 <button
@@ -120,10 +98,10 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                     }
                     setAccountOpen(true);
                   }}
-                  className="rounded-full bg-white/25 p-2.5 text-white shadow-sm hover:bg-white/35 transition sm:hidden"
+                  className="p-2 text-ink transition hover:text-primary sm:hidden"
                   aria-label={isAdmin ? "Tableau de bord admin" : "Mon compte"}
                 >
-                  <UserRound size={20} />
+                  <UserRound size={22} />
                 </button>
                 <button
                   onClick={() => {
@@ -133,37 +111,59 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                     }
                     setAccountOpen(true);
                   }}
-                  className="hidden max-w-[11rem] truncate rounded-full bg-white/25 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white/35 sm:block"
+                  className="hidden max-w-[11rem] items-center gap-2 truncate p-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:text-primary sm:flex"
                   aria-label={isAdmin ? "Tableau de bord admin" : "Mon compte"}
                 >
-                  {session.user.name || session.user.email?.split("@")[0]}
+                  <UserRound size={22} />
+                  <span className="hidden truncate xl:inline">
+                    {session.user.name || session.user.email?.split("@")[0]}
+                  </span>
                 </button>
               </>
             ) : (
               <Link
                 href="/compte"
-                className="rounded-full bg-white/25 p-2.5 text-white shadow-sm hover:bg-white/35 transition"
+                className="p-2 text-ink transition hover:text-primary"
                 aria-label="Mon compte"
               >
-                <UserRound size={20} />
+                <UserRound size={22} />
               </Link>
             )}
+            <button
+              onClick={() => setCartOpen(true)}
+              className="relative -mr-2 p-2 text-ink transition hover:text-primary sm:mr-0"
+              aria-label="Panier"
+            >
+              <ShoppingBag size={22} />
+              {count > 0 && (
+                <span className="absolute right-0 top-0 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                  {count > 9 ? "9+" : count}
+                </span>
+              )}
+            </button>
           </div>
         </div>
 
-        {/* Barre de recherche — mobile, sous les icônes */}
+        {/* Menu des catégories — ordinateur */}
+        <div className="hidden border-t border-neutral-100 lg:block">
+          <div className="mx-auto max-w-[1440px] px-8 xl:px-10">
+            <CategoryPills menu={menu} />
+          </div>
+        </div>
+
+        {/* Recherche — mobile */}
         <div className="px-4 pb-3 lg:hidden">
           <div className="relative">
             <Search
-              size={15}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
+              size={16}
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
             />
             <input
               aria-label="Rechercher"
               value={query}
               onChange={(e) => handleSearch(e.target.value)}
-              placeholder="Rechercher…"
-              className="w-full rounded-full border border-white/60 bg-white py-2.5 pl-9 pr-4 text-sm outline-none placeholder:text-neutral-400"
+              placeholder="Rechercher"
+              className="w-full bg-neutral-100 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-neutral-500 focus:bg-neutral-200/70"
             />
           </div>
         </div>

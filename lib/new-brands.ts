@@ -25,10 +25,6 @@ export type NewBrand = {
   banner?: string;
   /** Cadrage du bandeau (object-position), ex. "50% 40%". */
   bannerPosition?: string;
-  /** Photo du bloc éditorial (à côté du texte). */
-  storyImage?: string;
-  /** Couleur franche du panneau texte du bloc éditorial. */
-  panel?: string;
   /** Couleur de fond du panneau texte (CSS). */
   accent?: string;
   /** Lien au clic — en général la catégorie associée à la marque. */
@@ -66,8 +62,6 @@ export const newBrands: NewBrand[] = [
     imagePositions: ["50% 40%", "50% 30%", "50% 40%"],
     banner: "/charly-therapy2.jpg",
     bannerPosition: "50% 45%",
-    storyImage: "/charly-thérapy4.jpg",
-    panel: "#3f6f8f",
     accent: "#fde9e4",
     href: "/categorie/lifestyle",
   },
@@ -83,8 +77,6 @@ export const newBrands: NewBrand[] = [
     imagePositions: ["68% 40%", "60% 30%", "50% 50%"],
     banner: "/zag-bijoux3.jpg",
     bannerPosition: "70% 30%",
-    storyImage: "/zag-bijoux4.jpg",
-    panel: "#b0644f",
     accent: "#f7eddb",
     href: "/categorie/bijouterie",
   },

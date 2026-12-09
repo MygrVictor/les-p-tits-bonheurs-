@@ -57,6 +57,24 @@ export default function MentionsLegalesPage() {
 
         <div>
           <h2 className="mb-2 font-serif text-xl text-ink">
+            Conception et réalisation
+          </h2>
+          <p>
+            Site conçu et développé par{" "}
+            <a
+              href="https://hvcagency.fr"
+              target="_blank"
+              rel="noopener"
+              className="text-primary hover:underline"
+            >
+              HVC Agency
+            </a>
+            .
+          </p>
+        </div>
+
+        <div>
+          <h2 className="mb-2 font-serif text-xl text-ink">
             Propriété intellectuelle
           </h2>
           <p>

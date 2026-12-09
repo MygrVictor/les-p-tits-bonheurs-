@@ -3,7 +3,7 @@ import { SectionBand } from "@/components/store/section-band";
 import { CategoryBentoTile } from "./category-bento-tile";
 
 /**
- * Bento « Nos univers » — 6 tuiles carrées, une par grande famille du menu
+ * Bento « Acheter par catégorie » — 6 tuiles de tailles variées, une par grande famille du menu
  * (Bijouterie, Perlerie, Jeux & DIY, Lifestyle, Décoration & Maison,
  * Papeterie), chacune illustrée par une vraie photo produit de la
  * catégorie visée (pas un simple aplat de couleur) et pointant vers une
@@ -37,6 +37,11 @@ type Highlight = {
    * Vide = pas de photo plutôt qu'une photo sans rapport.
    */
   fallbackImages: string[];
+  /** Couleur de la tuile quand elle n'a pas de photo. */
+  color: string;
+  /** Place dans la grille (voir le commentaire de la grille plus bas). */
+  className: string;
+  large?: boolean;
 };
 
 const HIGHLIGHTS: Highlight[] = [
@@ -48,6 +53,9 @@ const HIGHLIGHTS: Highlight[] = [
     categorySlug: "bijouterie",
     slugSuffix: "-bracelets",
     fallbackImages: ["/zag-bijoux.jpg", "/images-1.jpg"],
+    color: "#f7e3d6",
+    className: "col-span-2 row-span-2",
+    large: true,
   },
   {
     key: "perlerie",
@@ -56,6 +64,8 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/perlerie-perles",
     categorySlug: "perlerie-perles",
     fallbackImages: ["/perlerie.jpg"],
+    color: "#fbdde4",
+    className: "",
   },
   {
     key: "jeux-diy",
@@ -64,6 +74,8 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/jeux-diy-puzzles",
     categorySlug: "jeux-diy-puzzles",
     fallbackImages: [],
+    color: "#e4ecf8",
+    className: "",
   },
   {
     key: "lifestyle",
@@ -72,6 +84,8 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/lifestyle-maroquinerie",
     categorySlug: "lifestyle-maroquinerie",
     fallbackImages: [],
+    color: "#e5efdf",
+    className: "col-span-2",
   },
   {
     key: "decoration-maison",
@@ -80,6 +94,8 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/decoration-maison-murale",
     categorySlug: "decoration-maison-murale",
     fallbackImages: [],
+    color: "#ece5f4",
+    className: "lg:col-span-2",
   },
   {
     key: "papeterie",
@@ -88,6 +104,8 @@ const HIGHLIGHTS: Highlight[] = [
     href: "/categorie/papeterie",
     categorySlug: "papeterie",
     fallbackImages: [],
+    color: "#fbefd2",
+    className: "lg:col-span-2",
   },
 ];
 
@@ -180,7 +198,12 @@ export async function CategoryDiscoveryBento() {
         Acheter par catégorie
       </h2>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      {/*
+        Vrai bento : tailles variées. Mobile = 2 colonnes, ordinateur = 4.
+        Bijouterie occupe 2×2, Perlerie et Jeux 1×1, Lifestyle 2×1, puis
+        Décoration et Papeterie 2×1 chacune (ordinateur) : 4 × 3 cases.
+      */}
+      <div className="grid auto-rows-[170px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:auto-rows-[250px] lg:grid-cols-4">
         {tiles.map((tile) => (
           <CategoryBentoTile
             key={tile.key}
@@ -188,6 +211,9 @@ export async function CategoryDiscoveryBento() {
             family={tile.family}
             title={tile.title}
             images={tile.images}
+            color={tile.color}
+            className={tile.className}
+            large={tile.large}
           />
         ))}
       </div>

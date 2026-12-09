@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { SafeImage } from "@/components/ui/image";
 import { newBrands } from "@/lib/new-brands";
 
@@ -10,9 +9,9 @@ import { newBrands } from "@/lib/new-brands";
 const ROTATION_MS = 6500;
 
 /**
- * Vitrine des marques en haut de l'accueil : un grand décor coloré par
- * marque, son nom en grand, et un collage de photos (arche + deux
- * polaroïds). Les marques se fondent l'une dans l'autre toutes seules.
+ * Bandeau d'accueil : une grande photo pleine largeur par marque, son nom
+ * centré en capitales et un lien. Les marques se fondent l'une dans
+ * l'autre toutes seules (pause au survol).
  */
 export function NewBrandsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,151 +51,79 @@ export function NewBrandsCarousel() {
     >
       <h2 className="sr-only">Les marques de la boutique</h2>
 
-      <div className="relative overflow-hidden">
-        {/* Toutes les marques sont empilées dans la même case : la hauteur suit la plus grande. */}
-        <div className="grid">
-          {newBrands.map((brand, index) => {
-            const active = index === activeIndex;
-            const [mainPhoto, polaroidA, polaroidB] = brand.images;
-            const positions = brand.imagePositions ?? [];
-            const position = (i: number) => ({
-              objectPosition: positions[i] ?? "center",
-            });
+      <div className="relative h-[480px] overflow-hidden bg-ink sm:h-[560px] lg:h-[640px]">
+        {newBrands.map((brand, index) => {
+          const active = index === activeIndex;
+          const photo = brand.banner ?? brand.images[0];
 
-            return (
-              <article
-                key={brand.id}
-                aria-hidden={!active}
-                className={`relative col-start-1 row-start-1 min-h-[640px] overflow-hidden transition-opacity duration-700 sm:min-h-[560px] lg:min-h-[600px] ${
-                  active ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-                style={{ backgroundColor: brand.accent ?? "#fdecef" }}
-              >
-                {/* Décor : grandes bulles de lumière */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/60 blur-3xl"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-32 right-1/3 h-80 w-80 rounded-full bg-white/40 blur-3xl"
-                />
-
-                <div className="relative mx-auto grid h-full min-h-[inherit] max-w-[1440px] lg:grid-cols-12">
-                {/* Texte */}
-                <div className="relative z-10 flex flex-col justify-center gap-5 px-6 pb-4 pt-8 sm:px-10 lg:col-span-6 lg:px-12 lg:py-14 xl:px-14">
-                  <h3
-                    className={`font-brand text-5xl font-bold italic leading-[0.95] text-ink transition-all delay-100 duration-700 sm:text-6xl lg:text-7xl ${
-                      active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                    }`}
-                  >
-                    {brand.name}
-                  </h3>
-
-                  {brand.description && (
-                    <p
-                      className={`max-w-lg text-base leading-relaxed text-ink/70 transition-all delay-200 duration-700 lg:text-lg ${
-                        active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                      }`}
-                    >
-                      {brand.description}
-                    </p>
-                  )}
-
-                  <Link
-                    href={brand.href}
-                    tabIndex={active ? 0 : -1}
-                    className={`group inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-all delay-300 duration-700 hover:bg-primary ${
-                      active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-                    }`}
-                  >
-                    Découvrir
-                    <ArrowRight
-                      size={16}
-                      className="transition group-hover:translate-x-1"
-                    />
-                  </Link>
-                </div>
-
-                {/* Collage : arche + deux polaroïds */}
-                <div className="relative z-0 min-h-[340px] lg:col-span-6 lg:min-h-0">
-                  {mainPhoto && (
-                    <div
-                      className={`absolute bottom-0 right-[8%] top-4 w-[56%] overflow-hidden rounded-t-[999px] bg-white/50 shadow-xl transition-all duration-1000 lg:top-10 ${
-                        active ? "translate-y-0 scale-100" : "translate-y-6 scale-95"
-                      }`}
-                    >
-                      <SafeImage
-                        src={mainPhoto}
-                        alt={`${brand.name} — univers de la marque`}
-                        fill
-                        className="object-cover"
-                        style={position(0)}
-                        sizes="(max-width: 1024px) 50vw, 30vw"
-                        priority={index === 0}
-                      />
-                    </div>
-                  )}
-
-                  {polaroidA && (
-                    <div
-                      className={`absolute left-[2%] top-[10%] aspect-[4/5] w-[34%] -rotate-6 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl transition-all delay-200 duration-1000 lg:left-[0%] ${
-                        active ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
-                      }`}
-                    >
-                      <SafeImage
-                        src={polaroidA}
-                        alt={`${brand.name} — photo 2`}
-                        fill
-                        className="object-cover"
-                        style={position(1)}
-                        sizes="(max-width: 1024px) 34vw, 18vw"
-                      />
-                    </div>
-                  )}
-
-                  {polaroidB && (
-                    <div
-                      className={`absolute bottom-[14%] right-[1%] aspect-square w-[30%] rotate-6 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl transition-all delay-300 duration-1000 ${
-                        active ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
-                      }`}
-                    >
-                      <SafeImage
-                        src={polaroidB}
-                        alt={`${brand.name} — photo 3`}
-                        fill
-                        className="object-cover"
-                        style={position(2)}
-                        sizes="(max-width: 1024px) 30vw, 16vw"
-                      />
-                    </div>
-                  )}
-                </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Pastilles (le défilement est automatique) */}
-        {count > 1 && (
-          <div className="absolute inset-x-0 bottom-4 z-20 mx-auto max-w-[1440px] px-6 sm:px-10 lg:bottom-7 lg:px-12 xl:px-14">
-            <div className="flex items-center gap-1.5">
-              {newBrands.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveIndex(i)}
-                  aria-label={`Voir ${item.name}`}
-                  aria-current={i === activeIndex}
-                  className={`h-2 rounded-full transition-all duration-500 ${
-                    i === activeIndex
-                      ? "w-7 bg-ink"
-                      : "w-2 bg-ink/25 hover:bg-ink/50"
+          return (
+            <article
+              key={brand.id}
+              aria-hidden={!active}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                active ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              {photo && (
+                <SafeImage
+                  src={photo}
+                  alt=""
+                  fill
+                  priority={index === 0}
+                  className={`object-cover transition-transform duration-[8000ms] ease-out ${
+                    active ? "scale-105" : "scale-100"
                   }`}
+                  style={{ objectPosition: brand.bannerPosition ?? "center" }}
+                  sizes="100vw"
                 />
-              ))}
-            </div>
+              )}
+              <div className="absolute inset-0 bg-black/35" />
+
+              <div className="relative z-10 flex h-full flex-col items-center justify-center gap-5 px-6 text-center text-white">
+                <h3
+                  className={`font-serif text-5xl uppercase tracking-[0.1em] transition-all delay-200 duration-1000 sm:text-6xl lg:text-8xl ${
+                    active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                  }`}
+                >
+                  {brand.name}
+                </h3>
+                {brand.tagline && (
+                  <p
+                    className={`text-sm font-medium uppercase tracking-[0.25em] text-white/90 transition-all delay-300 duration-1000 sm:text-base ${
+                      active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                    }`}
+                  >
+                    {brand.tagline}
+                  </p>
+                )}
+                <Link
+                  href={brand.href}
+                  tabIndex={active ? 0 : -1}
+                  className={`mt-2 border-b-2 border-white pb-1 text-sm font-semibold uppercase tracking-[0.2em] transition-all delay-500 duration-1000 hover:border-primary hover:text-primary ${
+                    active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                  }`}
+                >
+                  Découvrir
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+
+        {count > 1 && (
+          <div className="absolute inset-x-0 bottom-6 z-20 flex items-center justify-center gap-2">
+            {newBrands.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(i)}
+                aria-label={`Voir ${item.name}`}
+                aria-current={i === activeIndex}
+                className={`h-2 rounded-full transition-all duration-500 ${
+                  i === activeIndex ? "w-7 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
           </div>
         )}
       </div>

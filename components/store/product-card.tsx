@@ -19,7 +19,8 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
 
   return (
     <article className="group flex flex-col bg-white">
-      <Link href={`/produit/${product.id}`} className="block flex-1">
+      <div className="relative">
+      <Link href={`/produit/${product.id}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-blush-100">
           <SafeImage
             src={product.images[0]}
@@ -66,6 +67,12 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             </span>
           )}
         </div>
+      </Link>
+      <div className="absolute bottom-2.5 right-2.5">
+        <QuickAddToCart product={product} plus />
+      </div>
+      </div>
+      <Link href={`/produit/${product.id}`} className="block flex-1">
         <div className="space-y-1.5 px-1 pb-3 pt-4 text-center">
           {display.type && (
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500">
@@ -99,9 +106,6 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
           )}
         </div>
       </Link>
-      <div className="pb-2">
-        <QuickAddToCart product={product} block />
-      </div>
     </article>
   );
 }

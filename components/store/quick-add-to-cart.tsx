@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, Plus, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/lib/cart-store";
 import type { Product } from "@/lib/catalog";
 
@@ -27,11 +27,14 @@ export function QuickAddToCart({
   product,
   compact = false,
   block = false,
+  plus = false,
 }: Readonly<{
   product: QuickAddProduct;
   compact?: boolean;
   /** Bouton pleine largeur, bien visible (cartes produit). */
   block?: boolean;
+  /** Petit bouton « + » carré, posé sur la photo (cartes produit). */
+  plus?: boolean;
 }>) {
   const addItem = useCartStore((s) => s.addItem);
   const [added, setAdded] = useState(false);
@@ -44,6 +47,24 @@ export function QuickAddToCart({
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   };
+
+  if (plus) {
+    if (outOfStock) return null;
+    return (
+      <button
+        type="button"
+        onClick={handleAdd}
+        className={`flex h-9 w-9 items-center justify-center border transition ${
+          added
+            ? "border-emerald-600 bg-emerald-600 text-white"
+            : "border-ink bg-white text-ink hover:bg-ink hover:text-white"
+        }`}
+        aria-label={`Ajouter ${product.name} au panier`}
+      >
+        {added ? <Check size={16} /> : <Plus size={18} />}
+      </button>
+    );
+  }
 
   if (block) {
     return (

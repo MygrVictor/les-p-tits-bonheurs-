@@ -18,10 +18,10 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
   const second = product.images[1];
 
   return (
-    <article className="group flex flex-col bg-white">
+    <article className="group flex flex-col">
       <div className="relative">
       <Link href={`/produit/${product.id}`} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-blush-100">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-blush-100 shadow-[0_1px_0_rgba(31,26,28,0.04)] transition duration-500 group-hover:shadow-[0_18px_40px_-18px_rgba(152,67,94,0.35)]">
           <SafeImage
             src={product.images[0]}
             alt={display.title}
@@ -57,7 +57,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
           </div>
           {(outOfStock || hasDiscount) && (
             <span
-              className={`absolute left-0 top-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${
+              className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] ${
                 outOfStock
                   ? "bg-ink text-white"
                   : "bg-primary text-white"
@@ -68,7 +68,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
           )}
         </div>
       </Link>
-      <div className="absolute bottom-2.5 right-2.5">
+      <div className="orb-reveal absolute bottom-3 right-3">
         <QuickAddToCart product={product} plus />
       </div>
       </div>

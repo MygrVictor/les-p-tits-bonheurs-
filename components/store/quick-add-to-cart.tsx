@@ -54,14 +54,10 @@ export function QuickAddToCart({
       <button
         type="button"
         onClick={handleAdd}
-        className={`flex h-9 w-9 items-center justify-center border transition ${
-          added
-            ? "border-emerald-600 bg-emerald-600 text-white"
-            : "border-ink bg-white text-ink hover:bg-ink hover:text-white"
-        }`}
+        className={`btn-orb ${added ? "!border-emerald-600 !bg-emerald-600 !text-white" : ""}`}
         aria-label={`Ajouter ${product.name} au panier`}
       >
-        {added ? <Check size={16} /> : <Plus size={18} />}
+        {added ? <Check size={15} strokeWidth={1.5} /> : <Plus size={17} strokeWidth={1.25} />}
       </button>
     );
   }

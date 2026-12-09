@@ -50,7 +50,7 @@ export function SectionTitle({
   );
 }
 
-/** Bouton carré noir centré sous une section. */
+/** Bouton fin centré sous une section. */
 export function SectionButton({
   href,
   children,
@@ -59,7 +59,7 @@ export function SectionButton({
     <div className="flex justify-center pt-2">
       <Link
         href={href}
-        className="bg-ink px-8 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-primary"
+        className="btn-luxe"
       >
         {children}
       </Link>

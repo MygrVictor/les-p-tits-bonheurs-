@@ -67,7 +67,7 @@ export function CategoryPills({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
                   <div className="mt-8">
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 bg-ink px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-primary"
+                      className="btn-luxe"
                     >
                       Voir tout : {item.label}
                       <ArrowRight size={14} />

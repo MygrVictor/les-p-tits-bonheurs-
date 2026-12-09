@@ -60,3 +60,80 @@ textarea {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@layer components {
+/* Bouton « bijouterie » : filet fin, lettres espacées, et un remplissage noir
+   qui glisse doucement de la gauche au survol (au lieu d'un basculement sec). */
+.btn-luxe {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border: 1px solid rgba(31, 26, 28, 0.75);
+  background: transparent;
+  padding: 0.85rem 2.4rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-luxe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-luxe:hover,
+.btn-luxe:focus-visible {
+  color: #fff;
+}
+.btn-luxe:hover::before,
+.btn-luxe:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Petit bouton rond posé sur la photo d'un bijou. */
+.btn-orb {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(31, 26, 28, 0.18);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-orb:hover {
+  background: var(--ink);
+  color: #fff;
+}
+@media (hover: hover) {
+  .orb-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .orb-reveal,
+  .orb-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+}
+}

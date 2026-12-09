@@ -29,16 +29,16 @@ export function NewProductsCarousel({
       <button
         onClick={() => scroll("left")}
         aria-label="Précédent"
-        className="absolute -left-4 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-ink bg-white p-2 transition hover:bg-ink hover:text-white sm:flex"
+        className="absolute -left-4 top-1/2 z-10 hidden -translate-y-1/2 btn-orb !h-10 !w-10 sm:flex"
       >
-        <ChevronLeft size={20} />
+        <ChevronLeft size={18} strokeWidth={1.25} />
       </button>
       <button
         onClick={() => scroll("right")}
         aria-label="Suivant"
-        className="absolute -right-4 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-ink bg-white p-2 transition hover:bg-ink hover:text-white sm:flex"
+        className="absolute -right-4 top-1/2 z-10 hidden -translate-y-1/2 btn-orb !h-10 !w-10 sm:flex"
       >
-        <ChevronRight size={20} />
+        <ChevronRight size={18} strokeWidth={1.25} />
       </button>
 
       {/* Piste scrollable */}

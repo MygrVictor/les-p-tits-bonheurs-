@@ -21,7 +21,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
     <article className="group flex flex-col">
       <div className="relative">
       <Link href={`/produit/${product.id}`} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-blush-100 shadow-[0_1px_0_rgba(31,26,28,0.04)] transition duration-500 group-hover:shadow-[0_18px_40px_-18px_rgba(152,67,94,0.35)]">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-blush-100">
           <SafeImage
             src={product.images[0]}
             alt={display.title}
@@ -73,13 +73,13 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
       </div>
       </div>
       <Link href={`/produit/${product.id}`} className="block flex-1">
-        <div className="space-y-1.5 px-1 pb-3 pt-4 text-center">
+        <div className="space-y-1 pb-3 pt-3">
           {display.type && (
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
               {display.type}
             </p>
           )}
-          <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-ink sm:text-xl">
+          <h3 className="line-clamp-2 text-sm font-medium leading-snug text-ink sm:text-[15px]">
             {display.title}
           </h3>
           {display.specs.length > 0 && (
@@ -87,15 +87,15 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
               {display.specs.join(" · ")}
             </p>
           )}
-          <div className="flex flex-wrap items-baseline justify-center gap-x-2 pt-0.5">
+          <div className="flex flex-wrap items-baseline gap-x-2 pt-0.5">
             <p
-              className={`text-base font-semibold tracking-wide ${hasDiscount ? "text-primary" : "text-ink"}`}
+              className={`text-sm font-normal tracking-wide ${hasDiscount ? "text-primary" : "text-ink"}`}
             >
-              {displayedPrice} €
+              {displayedPrice.toFixed(2).replace(".", ",")} €
             </p>
             {hasDiscount && (
               <p className="text-sm text-neutral-400 line-through">
-                {product.price} €
+                {product.price.toFixed(2).replace(".", ",")} €
               </p>
             )}
           </div>

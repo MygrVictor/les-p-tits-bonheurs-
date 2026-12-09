@@ -16,7 +16,7 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
     : 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200/70 bg-white shadow-sm transition duration-300 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition duration-300 hover:border-ink">
       <Link href={`/produit/${product.id}`} className="block flex-1">
         <div className="relative aspect-square overflow-hidden bg-blush-50">
           <SafeImage
@@ -36,12 +36,12 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             <WishlistButton
               productId={product.id}
               size={16}
-              className="h-8 w-8 rounded-full bg-white/90 shadow-sm backdrop-blur-sm"
+              className="h-8 w-8 bg-white/90 shadow-sm backdrop-blur-sm"
             />
           </div>
           {(outOfStock || hasDiscount) && (
             <span
-              className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              className={`absolute left-2.5 top-2.5 px-2.5 py-1 text-xs font-semibold ${
                 outOfStock
                   ? "bg-neutral-800 text-white"
                   : "bg-primary text-white"

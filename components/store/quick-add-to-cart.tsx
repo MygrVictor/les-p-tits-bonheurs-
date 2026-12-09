@@ -51,12 +51,12 @@ export function QuickAddToCart({
         type="button"
         onClick={handleAdd}
         disabled={outOfStock}
-        className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed ${
+        className={`flex w-full items-center justify-center gap-2 border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition disabled:cursor-not-allowed ${
           outOfStock
-            ? "bg-neutral-100 text-neutral-400"
+            ? "border-neutral-200 bg-neutral-100 text-neutral-400"
             : added
-              ? "bg-emerald-600 text-white"
-              : "bg-primary text-white hover:bg-primary-hover"
+              ? "border-emerald-600 bg-emerald-600 text-white"
+              : "border-ink bg-white text-ink hover:bg-ink hover:text-white"
         }`}
         aria-label={
           outOfStock

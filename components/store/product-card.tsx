@@ -15,10 +15,12 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
     ? Math.round((1 - displayedPrice / product.price) * 100)
     : 0;
 
+  const second = product.images[1];
+
   return (
-    <article className="group flex flex-col overflow-hidden border border-neutral-200 bg-white transition duration-300 hover:border-ink">
+    <article className="group flex flex-col bg-white">
       <Link href={`/produit/${product.id}`} className="block flex-1">
-        <div className="relative aspect-square overflow-hidden bg-blush-50">
+        <div className="relative aspect-[4/5] overflow-hidden bg-blush-100">
           <SafeImage
             src={product.images[0]}
             alt={display.title}
@@ -30,20 +32,33 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             loading="lazy"
             placeholder="blur"
             blurDataURL="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-            className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${outOfStock ? "opacity-60" : ""}`}
+            className={`h-full w-full object-cover transition duration-700 ${
+              second ? "group-hover:opacity-0" : "group-hover:scale-105"
+            } ${outOfStock ? "opacity-60" : ""}`}
           />
+          {second && (
+            <SafeImage
+              src={second}
+              alt=""
+              width={800}
+              height={1000}
+              sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 30vw, 22vw"
+              loading="lazy"
+              className={`absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 group-hover:scale-105 group-hover:opacity-100 ${outOfStock ? "opacity-0" : ""}`}
+            />
+          )}
           <div className="absolute right-2.5 top-2.5">
             <WishlistButton
               productId={product.id}
               size={16}
-              className="h-8 w-8 bg-white/90 shadow-sm backdrop-blur-sm"
+              className="h-8 w-8 bg-white/90 backdrop-blur-sm"
             />
           </div>
           {(outOfStock || hasDiscount) && (
             <span
-              className={`absolute left-2.5 top-2.5 px-2.5 py-1 text-xs font-semibold ${
+              className={`absolute left-0 top-3 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${
                 outOfStock
-                  ? "bg-neutral-800 text-white"
+                  ? "bg-ink text-white"
                   : "bg-primary text-white"
               }`}
             >
@@ -51,11 +66,13 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
             </span>
           )}
         </div>
-        <div className="space-y-1 px-3 pb-2 pt-3 sm:px-4">
+        <div className="space-y-1.5 px-1 pb-3 pt-4 text-center">
           {display.type && (
-            <p className="text-xs text-neutral-500">{display.type}</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500">
+              {display.type}
+            </p>
           )}
-          <h3 className="line-clamp-2 text-sm font-medium leading-snug text-ink sm:text-base">
+          <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-ink sm:text-xl">
             {display.title}
           </h3>
           {display.specs.length > 0 && (
@@ -63,9 +80,9 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
               {display.specs.join(" · ")}
             </p>
           )}
-          <div className="flex flex-wrap items-baseline gap-x-2 pt-1">
+          <div className="flex flex-wrap items-baseline justify-center gap-x-2 pt-0.5">
             <p
-              className={`text-lg font-bold ${hasDiscount ? "text-primary" : "text-ink"}`}
+              className={`text-base font-semibold tracking-wide ${hasDiscount ? "text-primary" : "text-ink"}`}
             >
               {displayedPrice} €
             </p>
@@ -74,15 +91,15 @@ export function ProductCard({ product }: Readonly<{ product: Product }>) {
                 {product.price} €
               </p>
             )}
-            {!outOfStock && product.stock <= 3 && (
-              <p className="ml-auto text-xs font-medium text-amber-600">
-                Plus que {product.stock}
-              </p>
-            )}
           </div>
+          {!outOfStock && product.stock <= 3 && (
+            <p className="text-xs font-medium text-amber-600">
+              Plus que {product.stock}
+            </p>
+          )}
         </div>
       </Link>
-      <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+      <div className="pb-2">
         <QuickAddToCart product={product} block />
       </div>
     </article>

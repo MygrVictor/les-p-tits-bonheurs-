@@ -20,7 +20,7 @@ export function CategoryPills({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
 
           {item.sections?.length ? (
             <div className="pointer-events-none invisible absolute inset-x-0 top-full z-[120] translate-y-1 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="border-b border-t border-neutral-200 bg-white shadow-[0_24px_40px_rgba(31,26,28,0.12)]">
+              <div className="border-b border-t border-blush-200 bg-blush-50 shadow-[0_24px_40px_rgba(31,26,28,0.12)]">
                 <div className="mx-auto max-w-[1440px] px-8 py-9 xl:px-10">
                   <div className="grid grid-cols-2 gap-x-12 gap-y-8 lg:grid-cols-4 xl:grid-cols-5">
                     {item.sections.map((section) => (

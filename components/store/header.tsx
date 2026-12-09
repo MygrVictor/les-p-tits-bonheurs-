@@ -50,7 +50,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white">
+      <header className="sticky top-0 z-50 border-b border-blush-200 bg-blush-100">
         <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8 lg:py-5 xl:px-10">
           {/* Gauche : menu (mobile) / recherche (ordinateur) */}
           <div className="flex items-center">
@@ -145,7 +145,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
         </div>
 
         {/* Menu des catégories — ordinateur */}
-        <div className="hidden border-t border-neutral-100 lg:block">
+        <div className="hidden border-t border-blush-200/70 lg:block">
           <div className="mx-auto max-w-[1440px] px-8 xl:px-10">
             <CategoryPills menu={menu} />
           </div>
@@ -163,7 +163,7 @@ export function StoreHeader({ menu }: Readonly<{ menu: MainMenuItem[] }>) {
               value={query}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Rechercher"
-              className="w-full bg-neutral-100 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-neutral-500 focus:bg-neutral-200/70"
+              className="w-full bg-white/70 py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-neutral-500 focus:bg-white"
             />
           </div>
         </div>
